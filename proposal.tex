@@ -1,0 +1,137 @@
+% CS 395T Advanced Networks, Fall 2026 -- Track 2 project proposal
+% Uses the HotNets 2026 settings. "anonymous" is left out on purpose,
+% because a class proposal needs the author's name.
+\documentclass[sigconf, 10pt, nonacm]{acmart}
+\settopmatter{printfolios=true, printccs=false, printacmref=false}
+
+\begin{document}
+
+\title{PunchLab: Testing P2P Hole Punching Across Realistic NATs}
+
+\author{Kipling Liu}
+
+\begin{abstract}
+Peer-to-peer (P2P) applications need to connect computers that sit behind
+NATs. Whether they succeed depends on the kind of NAT on each side, so
+developers test their apps against NAT emulators. The emulators available
+now can build easy NATs and randomly behaving symmetric NATs, but not the
+predictable symmetric NATs that are common in cellular and carrier networks.
+I propose PunchLab, an open-source tool that emulates a wider range of NAT
+behaviors and tests P2P applications against every pairing of them.
+\end{abstract}
+
+\maketitle
+
+\section{Users and Current Workflow}
+
+\textbf{Users.} The main users are developers of P2P networking software,
+such as libp2p, iroh, Pion (WebRTC), and Tailscale, along with researchers
+who study NAT traversal.
+
+\textbf{Background.} Two peers behind NATs can't simply send packets to each
+other. The usual approach is hole punching: each peer learns its public
+address from a STUN server, the peers swap addresses through a third party,
+and both send to each other at the same time so that each NAT lets the
+other's packets in. Whether this works depends on how the NATs behave.
+RFC 4787 (\url{https://www.rfc-editor.org/rfc/rfc4787}) sorts NATs by how
+they assign public ports and by which incoming packets they accept. The
+hardest case is symmetric NAT, which uses a different public port for each
+destination. When those ports are random, hole punching fails and the app
+has to fall back to a slower relay server. Many symmetric NATs are
+predictable, though. Some keep the local port number, and others hand out
+ports in order. Against these NATs, a peer can sometimes guess the right
+port and still connect.
+
+\textbf{Current workflow.} Developers test NAT traversal in two ways. They
+try real networks by hand, such as home Wi-Fi or a phone hotspot, which is
+slow and hard to repeat. Or they run automated tests against a NAT emulator.
+The iroh team, for example, expanded their emulator tests after
+hole-punching bugs made it into two releases
+(\url{https://www.iroh.computer/blog/iroh-0-98-0-getting-back-to-traversing-nats}).
+Problems that only appear on certain real networks are hard to reproduce
+either way. One iroh user reported that iroh fell back to a relay on a
+phone hotspot while Tailscale connected directly
+(\url{https://github.com/n0-computer/iroh/issues/2317}).
+
+\section{Existing Tools}
+
+The most complete emulator is patchbay
+(\url{https://github.com/n0-computer/patchbay}), a Rust library from the
+iroh team that builds virtual networks out of Linux network namespaces and
+can run any program inside them. It relies on the Linux kernel's built-in
+NAT, which can make easy NATs and random symmetric NATs but not predictable
+ones. patchbay's documentation lists this as a known limitation and notes
+that apps relying on port prediction won't have that path tested.
+
+Other tools cover smaller pieces. natlab
+(\url{https://github.com/danderson/natlab}) aimed to support every RFC 4787
+behavior but was abandoned in 2020. Pion's virtual network only works
+inside Go programs built on Pion. Tailscale and libp2p each have their own
+NAT tests, but these are built for their own projects. rust-tun-nat
+(\url{https://github.com/ge9/rust-tun-nat}) implements several NAT types in
+userspace, including some predictable ones, but it is meant to run as a
+real router rather than as a testing tool. NAT detection tools, such as
+Pion's stun-nat-behaviour, can tell you what kind of NAT you're behind, but
+they can't create one.
+
+\textbf{Missing capability.} No maintained tool can build repeatable test
+networks with predictable symmetric NATs and automatically check how real
+P2P apps behave across different NAT pairings. Real software already
+depends on these NATs. For instance, when Tailscale detects a hard NAT, it
+adds an extra address to try, and that address would work behind a
+port-preserving symmetric NAT
+(\url{https://github.com/tailscale/tailscale/blob/main/wgengine/magicsock/magicsock.go}).
+No emulator can test that case right now.
+
+\section{Proposed Tool}
+
+\textbf{Interface.} Users describe NATs in a config file by choosing how
+each one assigns ports and which incoming packets it accepts. A
+command-line tool then runs a given P2P app across every pair of NATs and
+reports whether each pair connected, how long it took, and whether the
+connection was direct or went through a relay. A second command probes a
+NAT to confirm it behaves as configured.
+
+\textbf{Implementation.} PunchLab will be written in Rust, the same language
+as patchbay, so that its NAT can later be added to patchbay. It builds virtual
+networks from Linux network namespaces. Instead of using the kernel's
+built-in NAT, each virtual router hands packets to a small NAT program that
+I will write, which keeps track of mappings and rewrites UDP packets
+according to the configured rules. A test harness starts a STUN server, a
+signaling server, and the peers, then collects the results. PunchLab will
+also include a simple reference peer that tries direct hole punching and
+port prediction, so the NATs can be tested without depending on any
+particular library. I am limiting the scope to UDP over IPv4.
+
+\section{Evaluation}
+
+\textbf{Correctness.} I will write tests for each NAT behavior based on
+RFC 4787. Existing NAT detection tools should report the behavior I
+configured, and for the NAT types Linux already supports, PunchLab should
+give the same results as the kernel's own NAT.
+
+\textbf{Usefulness.} First, I will run the reference peer across all NAT
+pairs to check that the results match what is known for common NAT types,
+and to see where port prediction helps. Then I will test real, unmodified
+software, starting with Tailscale and its open-source control server,
+headscale (\url{https://github.com/juanfont/headscale}). I will compare how
+often peers connect directly and how long connecting takes.
+
+\textbf{Resources.} Everything runs on a single Linux laptop or VM, so no
+special hardware is needed.
+
+\section{Goals}
+
+\textbf{75\%.} Virtual networks and a NAT program that supports the main
+RFC 4787 behaviors plus predictable port assignment, with tests,
+documentation, and an open-source license.
+
+\textbf{100\%.} The full test harness and reference peer, plus an
+evaluation of Tailscale.
+
+\textbf{125\%.} One of the following: add PunchLab's NAT to patchbay and
+submit it upstream, automatically build a PunchLab config from
+measurements of a real NAT such as a phone hotspot, or evaluate a second
+P2P library.
+
+\end{document}
