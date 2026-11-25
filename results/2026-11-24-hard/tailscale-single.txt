@@ -1,0 +1,10 @@
+
+== app: 3 direct, 12 relay, 0 connected (method unknown), 0 failed of 15 trials ==
+                       port-restricted      sym-sequential         cgnat-tuple          cgnat-busy  sym-sequential-fwd
+port-restricted               D 6494ms            R 6392ms            D 6329ms            R 5356ms            R 6381ms
+sym-sequential                R 6392ms            R 5336ms            R 5468ms            R 4992ms            R 5518ms
+cgnat-tuple                   D 6329ms            R 5468ms            D 5958ms            R 5856ms            R 5435ms
+cgnat-busy                    R 5356ms            R 4992ms            R 5856ms            R 4877ms            R 6412ms
+sym-sequential-fwd            R 6381ms            R 5518ms            R 5435ms            R 6412ms            R 5515ms
+
+D = direct, R = relayed, C = connected (method unknown), F = failed; times are medians.

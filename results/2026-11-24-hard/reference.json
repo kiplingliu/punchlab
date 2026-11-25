@@ -1,0 +1,1784 @@
+[
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "port-restricted",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 18,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:50444",
+        "remote": "198.51.100.12:35125",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 18
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:35125",
+        "remote": "198.51.100.11:50444",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 15
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8057,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8057,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:52894",
+        "strategy": "basic",
+        "time_ms": 8057
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8054,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8054
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 18,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:45919",
+        "remote": "198.51.100.12:42155",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 18
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 14,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:42155",
+        "remote": "198.51.100.11:45919",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 14
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 17,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 17,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:34956",
+        "remote": "198.51.100.12:56763",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 17
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 13,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:56763",
+        "remote": "198.51.100.11:34956",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 13
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8053,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8053,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:43197",
+        "strategy": "basic",
+        "time_ms": 8053
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8049,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8049
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8061,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8061,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "strategy": "basic",
+        "time_ms": 8061
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8054,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8054
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8055,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8055,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "strategy": "basic",
+        "time_ms": 8055
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8053,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:40748",
+        "strategy": "basic",
+        "time_ms": 8053
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8054,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8054,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "strategy": "basic",
+        "time_ms": 8054
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8051,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:54606",
+        "strategy": "basic",
+        "time_ms": 8051
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8047,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8047,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "strategy": "basic",
+        "time_ms": 8047
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8044,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8044
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 19,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:56075",
+        "remote": "198.51.100.12:56290",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 19
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 16,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:56290",
+        "remote": "198.51.100.11:56075",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 16
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 18,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:60919",
+        "remote": "198.51.100.12:53359",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 18
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 16,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:53359",
+        "remote": "198.51.100.11:60919",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 16
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8058,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8058,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:43811",
+        "strategy": "basic",
+        "time_ms": 8058
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8055,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8055
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 19,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:56014",
+        "remote": "198.51.100.12:50167",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 19
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:50167",
+        "remote": "198.51.100.11:56014",
+        "remote_kind": "mapped",
+        "strategy": "basic",
+        "time_ms": 18
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 28,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8051,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8051,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:48770",
+        "strategy": "basic",
+        "time_ms": 8051
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8050,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8050
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential-fwd",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "basic",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8056,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8056,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "strategy": "basic",
+        "time_ms": 8056
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8055,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "strategy": "basic",
+        "time_ms": 8055
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      },
+      {
+        "outbound": 161,
+        "inbound": 1,
+        "dropped_inbound": 160,
+        "dropped_other": 0,
+        "mappings_created": 2
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "port-restricted",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 19,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:36949",
+        "mapped_alt": "198.51.100.11:36949",
+        "remote": "198.51.100.12:48008",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 16,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:48008",
+        "mapped_alt": "198.51.100.12:48008",
+        "remote": "198.51.100.11:36949",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 16
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 20,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:34292",
+        "mapped_alt": "198.51.100.11:34292",
+        "remote": "198.51.100.12:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 20
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 17,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "remote": "198.51.100.11:34292",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 17
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 26,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 18,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:44889",
+        "mapped_alt": "198.51.100.11:44889",
+        "remote": "198.51.100.12:40013",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 18
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 16,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:40013",
+        "mapped_alt": "198.51.100.12:40013",
+        "remote": "198.51.100.11:44889",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 16
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 29,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 29,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 19,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:41519",
+        "mapped_alt": "198.51.100.11:41519",
+        "remote": "198.51.100.12:58397",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 17,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:58397",
+        "mapped_alt": "198.51.100.12:58397",
+        "remote": "198.51.100.11:41519",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 17
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 21,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 21,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:57638",
+        "mapped_alt": "198.51.100.11:57638",
+        "remote": "198.51.100.12:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 21
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "remote": "198.51.100.11:57638",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 26,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8054,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8054,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "mapped_alt": "198.51.100.11:20001",
+        "strategy": "predict",
+        "time_ms": 8054
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8051,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "strategy": "predict",
+        "time_ms": 8051
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      },
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 21,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 21,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:20000",
+        "mapped_alt": "198.51.100.11:20001",
+        "remote": "198.51.100.12:49568",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 21
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:49568",
+        "mapped_alt": "198.51.100.12:49568",
+        "remote": "198.51.100.11:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 27,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 55,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 29
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 22,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 22,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:20000",
+        "mapped_alt": "198.51.100.11:20001",
+        "remote": "198.51.100.12:56656",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 22
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:56656",
+        "mapped_alt": "198.51.100.12:56656",
+        "remote": "198.51.100.11:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 20
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 26,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 54,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 29
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8046,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8046,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "mapped_alt": "198.51.100.11:20001",
+        "strategy": "predict",
+        "time_ms": 8046
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8043,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "strategy": "predict",
+        "time_ms": 8043
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      },
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-tuple",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 19,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:32947",
+        "mapped_alt": "198.51.100.11:32947",
+        "remote": "198.51.100.12:48233",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 17,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:48233",
+        "mapped_alt": "198.51.100.12:48233",
+        "remote": "198.51.100.11:32947",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 17
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 18,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:44291",
+        "mapped_alt": "198.51.100.11:44291",
+        "remote": "198.51.100.12:50593",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 18
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 16,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:50593",
+        "mapped_alt": "198.51.100.12:50593",
+        "remote": "198.51.100.11:44291",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 16
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 21,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 21,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:43494",
+        "mapped_alt": "198.51.100.11:43494",
+        "remote": "198.51.100.12:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 21
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "remote": "198.51.100.11:43494",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 29
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 26,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "cgnat-busy",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 20,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 20,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:60236",
+        "mapped_alt": "198.51.100.11:60236",
+        "remote": "198.51.100.12:53372",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 20
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 18,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:53372",
+        "mapped_alt": "198.51.100.12:53372",
+        "remote": "198.51.100.11:60236",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 18
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 21,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 21,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.11:32947",
+        "mapped_alt": "198.51.100.11:32947",
+        "remote": "198.51.100.12:20002",
+        "remote_kind": "stride-guess",
+        "strategy": "predict",
+        "time_ms": 21
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 19,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 1,
+        "connected": true,
+        "direct": true,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "remote": "198.51.100.11:32947",
+        "remote_kind": "mapped",
+        "strategy": "predict",
+        "time_ms": 19
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 28,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 29
+      },
+      {
+        "outbound": 29,
+        "inbound": 28,
+        "dropped_inbound": 26,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential-fwd",
+    "nat_b": "sym-sequential-fwd",
+    "app": "reference-peer",
+    "strategy": "predict",
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 8047,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8047,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.11:20000",
+        "mapped_alt": "198.51.100.11:20001",
+        "strategy": "predict",
+        "time_ms": 8047
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 8045,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "candidates": 27,
+        "connected": true,
+        "direct": false,
+        "mapped": "198.51.100.12:20000",
+        "mapped_alt": "198.51.100.12:20001",
+        "strategy": "predict",
+        "time_ms": 8045
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      },
+      {
+        "outbound": 4322,
+        "inbound": 2,
+        "dropped_inbound": 4320,
+        "dropped_other": 0,
+        "mappings_created": 29
+      }
+    ],
+    "error": null
+  }
+]

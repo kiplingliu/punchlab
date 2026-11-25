@@ -1,0 +1,26 @@
+
+== basic: 6 direct, 9 relay, 0 connected (method unknown), 0 failed of 15 trials ==
+                       port-restricted      sym-sequential         cgnat-tuple          cgnat-busy  sym-sequential-fwd
+port-restricted                 D 18ms            R 8057ms              D 18ms              D 17ms            R 8053ms
+sym-sequential                R 8057ms            R 8061ms            R 8055ms            R 8054ms            R 8047ms
+cgnat-tuple                     D 18ms            R 8055ms              D 19ms              D 18ms            R 8058ms
+cgnat-busy                      D 17ms            R 8054ms              D 18ms              D 19ms            R 8051ms
+sym-sequential-fwd            R 8053ms            R 8047ms            R 8058ms            R 8051ms            R 8056ms
+
+== predict: 12 direct, 3 relay, 0 connected (method unknown), 0 failed of 15 trials ==
+                       port-restricted      sym-sequential         cgnat-tuple          cgnat-busy  sym-sequential-fwd
+port-restricted                 D 19ms              D 20ms              D 18ms              D 19ms              D 21ms
+sym-sequential                  D 20ms            R 8054ms              D 21ms              D 22ms            R 8046ms
+cgnat-tuple                     D 18ms              D 21ms              D 19ms              D 18ms              D 21ms
+cgnat-busy                      D 19ms              D 22ms              D 18ms              D 20ms              D 21ms
+sym-sequential-fwd              D 21ms            R 8046ms              D 21ms              D 21ms            R 8047ms
+
+== changes from basic to predict ==
+                       port-restricted      sym-sequential         cgnat-tuple          cgnat-busy  sym-sequential-fwd
+port-restricted                      ·                 R→D                   ·                   ·                 R→D
+sym-sequential                     R→D                   ·                 R→D                 R→D                   ·
+cgnat-tuple                          ·                 R→D                   ·                   ·                 R→D
+cgnat-busy                           ·                 R→D                   ·                   ·                 R→D
+sym-sequential-fwd                 R→D                   ·                 R→D                 R→D                   ·
+
+D = direct, R = relayed, C = connected (method unknown), F = failed; times are medians.

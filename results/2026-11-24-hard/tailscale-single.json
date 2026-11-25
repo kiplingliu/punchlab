@@ -1,0 +1,1112 @@
+[
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "port-restricted",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 6494,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 5957,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.12:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5957,
+        "up_ms": 3711,
+        "via": "198.51.100.12:41641"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 6494,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.11:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 6494,
+        "up_ms": 3217,
+        "via": "198.51.100.11:41641"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 13,
+        "inbound": 7,
+        "dropped_inbound": 0,
+        "dropped_other": 8,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 9,
+        "inbound": 7,
+        "dropped_inbound": 2,
+        "dropped_other": 8,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 6392,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 6392,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 6392,
+        "up_ms": 4145,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4967,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4967,
+        "up_ms": 4709,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 26,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-tuple",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 6329,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 5933,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.12:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5933,
+        "up_ms": 3670,
+        "via": "198.51.100.12:41641"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 6329,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.11:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 6329,
+        "up_ms": 3111,
+        "via": "198.51.100.11:41641"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 8,
+        "inbound": 5,
+        "dropped_inbound": 0,
+        "dropped_other": 8,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 6,
+        "inbound": 5,
+        "dropped_inbound": 1,
+        "dropped_other": 8,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "cgnat-busy",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5356,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4929,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4929,
+        "up_ms": 3663,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5356,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5356,
+        "up_ms": 4105,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential-fwd",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 6381,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 6381,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 6381,
+        "up_ms": 4249,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4888,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4888,
+        "up_ms": 3649,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5336,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 3966,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 3966,
+        "up_ms": 3725,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5336,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5336,
+        "up_ms": 3117,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 60,
+        "inbound": 4,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 28,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-tuple",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5468,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5468,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5468,
+        "up_ms": 4235,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4992,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4992,
+        "up_ms": 3723,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 56,
+        "inbound": 2,
+        "dropped_inbound": 27,
+        "dropped_other": 8,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "cgnat-busy",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 4992,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4828,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4828,
+        "up_ms": 3252,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4992,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4992,
+        "up_ms": 3752,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 59,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 28,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential-fwd",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5518,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5518,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5518,
+        "up_ms": 5080,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4972,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4972,
+        "up_ms": 3689,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 26,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-tuple",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 5958,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 5958,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.12:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5958,
+        "up_ms": 3739,
+        "via": "198.51.100.12:41641"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 5918,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "198.51.100.11:41641",
+        "direct": true,
+        "own_endpoints": [
+          "198.51.100.12:41641",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5918,
+        "up_ms": 3201,
+        "via": "198.51.100.11:41641"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 6,
+        "inbound": 5,
+        "dropped_inbound": 1,
+        "dropped_other": 8,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 8,
+        "inbound": 5,
+        "dropped_inbound": 0,
+        "dropped_other": 8,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "cgnat-busy",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5856,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5369,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5369,
+        "up_ms": 4156,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5856,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5856,
+        "up_ms": 3670,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-tuple",
+    "nat_b": "sym-sequential-fwd",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5435,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5435,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5435,
+        "up_ms": 3163,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4011,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:41641",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4011,
+        "up_ms": 3725,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 28,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 59,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "cgnat-busy",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 4877,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4877,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4877,
+        "up_ms": 3645,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4469,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4469,
+        "up_ms": 3190,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 28,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 59,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "cgnat-busy",
+    "nat_b": "sym-sequential-fwd",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 6412,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 4964,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 4964,
+        "up_ms": 3728,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 6412,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 6412,
+        "up_ms": 4276,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 27,
+        "dropped_other": 13,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential-fwd",
+    "nat_b": "sym-sequential-fwd",
+    "app": "tailscale-1.104",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 5515,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5067,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5067,
+        "up_ms": 3777,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 5515,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connected": true,
+        "cur_addr": "",
+        "direct": false,
+        "own_endpoints": [
+          "198.51.100.12:20000",
+          "10.0.2.2:41641"
+        ],
+        "peer_endpoints": [
+          "198.51.100.11:20000",
+          "10.0.1.2:41641"
+        ],
+        "relay": "punchlab",
+        "time_ms": 5515,
+        "up_ms": 4482,
+        "via": "DERP(punchlab)"
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 57,
+        "inbound": 3,
+        "dropped_inbound": 26,
+        "dropped_other": 13,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 54,
+        "inbound": 2,
+        "dropped_inbound": 27,
+        "dropped_other": 8,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  }
+]
