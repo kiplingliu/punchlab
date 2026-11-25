@@ -1,3 +1,3 @@
 [workspace]
 resolver = "3"
-members = ["crates/punchlab-nat"]
+members = ["crates/punchlab-nat", "crates/punchlab"]

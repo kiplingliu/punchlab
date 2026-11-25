@@ -1,0 +1,82 @@
+# PunchLab example config: a spread of NAT types from easy to hard.
+#
+#   punchlab run   -c examples/punchlab.toml --strategy both
+#   punchlab probe -c examples/punchlab.toml
+#
+# Each [nat.<name>] table is one NAT profile. Userspace profiles take:
+#   mapping   = eim | adm | apdm          (RFC 4787 section 4.1)
+#   filtering = eif | adf | apdf          (RFC 4787 section 5)
+#   ports     = preserve | sequential | random
+#   overload  = true | false              (preserve: share a port across destinations?)
+#   fallback  = sequential | random       (preserve: what to do when the port is taken)
+#   step      = 1..                       (sequential: port stride)
+#   port_range = [low, high], timeout_secs, inbound_refresh, seed
+# Kernel profiles use Linux's own NAT for comparison:
+#   kind = "kernel", masquerade = default | random | fully-random | persistent
+
+[run]
+timeout_secs = 8   # per trial, given to the app
+trials = 1         # repetitions of each pair
+jobs = 4           # trials run in parallel
+
+# [app]
+# cmd = "./adapters/my-app.sh"   # omit to use the built-in reference peer
+# name = "my-app"
+
+[nat.full-cone]
+description = "Home router, everything open once mapped"
+mapping = "eim"
+filtering = "eif"
+ports = "preserve"
+
+[nat.restricted]
+description = "Home router, replies only from IPs we contacted"
+mapping = "eim"
+filtering = "adf"
+ports = "preserve"
+
+[nat.port-restricted]
+description = "Home router, replies only from ip:port we contacted"
+mapping = "eim"
+filtering = "apdf"
+ports = "preserve"
+
+[nat.sym-preserve]
+description = "Symmetric, keeps the local port for every destination"
+mapping = "apdm"
+filtering = "apdf"
+ports = "preserve"
+overload = true
+
+[nat.sym-preserve-strict]
+description = "Symmetric, local port for the first mapping, then sequential"
+mapping = "apdm"
+filtering = "apdf"
+ports = "preserve"
+overload = false
+fallback = "sequential"
+
+[nat.sym-sequential]
+description = "Symmetric, ports handed out in order (common in CGNAT)"
+mapping = "apdm"
+filtering = "apdf"
+ports = "sequential"
+step = 1
+port_range = [20000, 60000]
+
+[nat.sym-random]
+description = "Symmetric, random ports: hole punching should fail"
+mapping = "apdm"
+filtering = "apdf"
+ports = "random"
+port_range = [20000, 60000]
+
+[nat.linux]
+description = "Linux nftables masquerade (kernel NAT)"
+kind = "kernel"
+masquerade = "default"
+
+[nat.linux-random]
+description = "Linux nftables masquerade fully-random (kernel NAT)"
+kind = "kernel"
+masquerade = "fully-random"

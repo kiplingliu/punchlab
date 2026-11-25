@@ -2,5 +2,7 @@
 name = "punchlab-nat"
 version = "0.1.0"
 edition = "2024"
+description = "Pure RFC 4787 NAT logic: mapping, filtering, port allocation, timeouts"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
