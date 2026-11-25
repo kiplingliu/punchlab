@@ -9,7 +9,7 @@
 use crate::ns::NsHandle;
 use crate::packet;
 use anyhow::{Context, Result};
-use punchlab_nat::{Nat, NatConfig};
+use punchlab_nat::Nat;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 use std::net::Ipv4Addr;
@@ -67,8 +67,7 @@ impl NatHandle {
     /// so the caller can bring it up and route into it.
     pub fn start(
         ns: NsHandle,
-        config: NatConfig,
-        public_ip: Ipv4Addr,
+        nat: Nat,
         lan: (Ipv4Addr, u8),
         mut log: Option<File>,
     ) -> Result<Self> {
@@ -88,9 +87,14 @@ impl NatHandle {
                 }
             };
             if let Some(log) = log.as_mut() {
-                writeln!(log, "# public {public_ip}  config {config:?}").ok();
+                writeln!(log, "# public {}  config {:?}", nat.public_ip(), nat.config()).ok();
+                for m in nat.mappings() {
+                    writeln!(log, "# occupied {}:{} -> {}:{} as {}", m.key.internal.ip(), m.key.internal.port(),
+                        m.key.remote_ip.map_or("*".into(), |i| i.to_string()),
+                        m.key.remote_port.map_or("*".into(), |p| p.to_string()), m.public).ok();
+                }
             }
-            nat_loop(tun, Nat::new(config, public_ip), lan, &stop2, log)
+            nat_loop(tun, nat, lan, &stop2, log)
         });
         rx.recv().context("NAT thread died")??;
         Ok(NatHandle {

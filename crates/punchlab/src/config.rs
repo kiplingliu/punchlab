@@ -8,19 +8,22 @@
 //! mapping   = "apdm"        # eim | adm | apdm
 //! filtering = "apdf"        # eif | adf | apdf
 //! ports     = "preserve"    # preserve | sequential | random
-//! overload  = true          # preserve only
+//! overload  = true          # preserve only: false | true/"endpoint" | "tuple"
 //! fallback  = "sequential"  # preserve only
+//! port_forward = [41641]    # forward to the same port on the host
+//! occupied = [{ port = 41641, remotes = ["stun", "stun-alt"] }]   # a neighbor's mappings
 //!
 //! [nat.linux]
 //! kind = "kernel"           # use the kernel's nftables masquerade instead
 //! masquerade = "default"    # default | random | fully-random | persistent
 //! ```
 
-use crate::topology::{Masquerade, RouterSpec};
+use crate::topology::{self, Masquerade, Occupied, RouterSpec, UserspaceSpec};
 use anyhow::{Context, Result, bail};
 use indexmap::IndexMap;
-use punchlab_nat::{Fallback, FilteringBehavior, MappingBehavior, NatConfig, PortAllocation};
+use punchlab_nat::{Fallback, FilteringBehavior, MappingBehavior, NatConfig, Overload, PortAllocation};
 use serde::Deserialize;
+use std::net::{Ipv4Addr, SocketAddrV4};
 use std::path::Path;
 use std::time::Duration;
 
@@ -162,6 +165,61 @@ pub enum FallbackName {
     Random,
 }
 
+/// `overload = true | false | "endpoint" | "tuple"`.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(untagged)]
+pub enum OverloadOpt {
+    Bool(bool),
+    Mode(OverloadName),
+}
+
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum OverloadName {
+    Endpoint,
+    Tuple,
+}
+
+impl OverloadOpt {
+    fn mode(self) -> Overload {
+        match self {
+            OverloadOpt::Bool(false) => Overload::None,
+            OverloadOpt::Bool(true) | OverloadOpt::Mode(OverloadName::Endpoint) => Overload::Endpoint,
+            OverloadOpt::Mode(OverloadName::Tuple) => Overload::Tuple,
+        }
+    }
+}
+
+/// `occupied = [{ port = 41641, remotes = ["stun", "service:3478"] }]`
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OccupiedConfig {
+    pub port: u16,
+    pub remotes: Vec<String>,
+}
+
+/// A WAN endpoint: `"ip:port"`, or one of PunchLab's servers by name with an
+/// optional port: `stun` (198.51.100.2:3478), `stun-alt` (198.51.100.3:3478),
+/// `signal` (198.51.100.1:7000), `service:<port>` (198.51.100.4).
+pub fn resolve_remote(s: &str) -> Result<SocketAddrV4> {
+    if let Ok(a) = s.parse::<SocketAddrV4>() {
+        return Ok(a);
+    }
+    let (name, port) = match s.split_once(':') {
+        Some((n, p)) => (n, Some(p.parse::<u16>().with_context(|| format!("bad port in {s:?}"))?)),
+        None => (s, None),
+    };
+    let (ip, default_port): (Ipv4Addr, Option<u16>) = match name {
+        "stun" => (topology::STUN_IP, Some(topology::STUN_PORT)),
+        "stun-alt" => (topology::STUN_ALT_IP, Some(topology::STUN_PORT)),
+        "signal" => (topology::SIGNAL_IP, Some(topology::SIGNAL_PORT)),
+        "service" => (topology::SERVICE_IP, None),
+        _ => bail!("unknown remote {s:?}: use ip:port, stun, stun-alt, signal or service:<port>"),
+    };
+    let port = port.or(default_port).with_context(|| format!("{s:?} needs a port, e.g. {name}:3478"))?;
+    Ok(SocketAddrV4::new(ip, port))
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct NatProfile {
@@ -170,7 +228,7 @@ pub struct NatProfile {
     pub mapping: Option<Behavior>,
     pub filtering: Option<Filtering>,
     pub ports: Option<Ports>,
-    pub overload: Option<bool>,
+    pub overload: Option<OverloadOpt>,
     pub fallback: Option<FallbackName>,
     pub step: Option<u16>,
     pub port_range: Option<(u16, u16)>,
@@ -178,6 +236,10 @@ pub struct NatProfile {
     pub inbound_refresh: Option<bool>,
     pub seed: Option<u64>,
     pub masquerade: Option<Masquerade>,
+    /// Public ports forwarded to the same port on this site's host.
+    pub port_forward: Option<Vec<u16>>,
+    /// Mappings a neighbor behind the same NAT already holds.
+    pub occupied: Option<Vec<OccupiedConfig>>,
     /// Free-form note shown in reports.
     pub description: Option<String>,
 }
@@ -196,6 +258,8 @@ impl NatProfile {
                 ("timeout_secs", self.timeout_secs.is_some()),
                 ("inbound_refresh", self.inbound_refresh.is_some()),
                 ("seed", self.seed.is_some()),
+                ("port_forward", self.port_forward.is_some()),
+                ("occupied", self.occupied.is_some()),
             ];
             if let Some((k, _)) = userspace_only.iter().find(|(_, set)| *set) {
                 bail!("`{k}` has no effect with kind = \"kernel\"");
@@ -218,7 +282,13 @@ impl NatProfile {
         if port_range.0 == 0 || port_range.0 > port_range.1 {
             bail!("port_range must be [low, high] with 0 < low <= high");
         }
-        Ok(RouterSpec::Userspace(NatConfig {
+        let overload = self.overload.map_or(Overload::Endpoint, OverloadOpt::mode);
+        if overload == Overload::Tuple
+            && !(matches!(self.mapping, Some(Behavior::Apdm)) && matches!(self.filtering, Some(Filtering::Apdf)))
+        {
+            bail!("overload = \"tuple\" needs mapping = \"apdm\" and filtering = \"apdf\"");
+        }
+        let nat = NatConfig {
             mapping: match self.mapping.unwrap_or(Behavior::Eim) {
                 Behavior::Eim => MappingBehavior::EndpointIndependent,
                 Behavior::Adm => MappingBehavior::AddressDependent,
@@ -231,7 +301,7 @@ impl NatProfile {
             },
             ports: match ports {
                 Ports::Preserve => PortAllocation::Preserve {
-                    overload: self.overload.unwrap_or(true),
+                    overload,
                     fallback: match self.fallback.unwrap_or(FallbackName::Sequential) {
                         FallbackName::Sequential => Fallback::Sequential,
                         FallbackName::Random => Fallback::Random,
@@ -250,7 +320,24 @@ impl NatProfile {
             timeout: self.timeout_secs.map(Duration::from_secs).unwrap_or(defaults.timeout),
             inbound_refresh: self.inbound_refresh.unwrap_or(defaults.inbound_refresh),
             seed: self.seed.unwrap_or(defaults.seed),
-        }))
+        };
+        let mut occupied = Vec::new();
+        for o in self.occupied.iter().flatten() {
+            if o.remotes.is_empty() {
+                bail!("occupied port {}: `remotes` is empty", o.port);
+            }
+            for r in &o.remotes {
+                occupied.push(Occupied { port: o.port, remote: resolve_remote(r)? });
+            }
+        }
+        let forwards = self.port_forward.clone().unwrap_or_default();
+        if forwards.contains(&0) {
+            bail!("port_forward: port 0 is not a port");
+        }
+        let spec = UserspaceSpec { nat, forwards, occupied };
+        // Catch impossible `occupied` entries now rather than mid-run.
+        spec.build(Ipv4Addr::new(198, 51, 100, 10), Ipv4Addr::new(10, 0, 0, 2))?;
+        Ok(RouterSpec::Userspace(spec))
     }
 }
 
@@ -314,6 +401,15 @@ mod tests {
             "[nat.x]\nmasquerade = \"random\"\n",
             "[nat.x]\nmaping = \"eim\"\n",
             "[nat.x]\nport_range = [100, 50]\n",
+            "[nat.x]\noverload = \"tuple\"\n",
+            "[nat.x]\nmapping = \"apdm\"\nfiltering = \"eif\"\noverload = \"tuple\"\n",
+            "[nat.x]\noverload = \"maybe\"\n",
+            "[nat.x]\nkind = \"kernel\"\nport_forward = [1]\n",
+            "[nat.x]\noccupied = [{ port = 1, remotes = [\"nowhere\"] }]\n",
+            "[nat.x]\noccupied = [{ port = 1, remotes = [\"service\"] }]\n",
+            // Two remotes on one port without tuple overloading: impossible state.
+            "[nat.x]\nmapping = \"apdm\"\noverload = false\noccupied = [{ port = 1, remotes = [\"stun\", \"stun-alt\"] }]\n",
+            "[nat.x]\nport_forward = [41641]\noccupied = [{ port = 41641, remotes = [\"stun\"] }]\n",
         ];
         for b in bad {
             assert!(Config::parse(b).is_err(), "should reject:\n{b}");
@@ -333,8 +429,29 @@ mod tests {
     #[test]
     fn defaults_are_easy_nat() {
         let cfg = Config::parse("[nat.x]\n").unwrap();
-        let RouterSpec::Userspace(c) = cfg.nat["x"].to_spec().unwrap() else { panic!() };
-        assert_eq!(c.mapping, MappingBehavior::EndpointIndependent);
-        assert_eq!(c.filtering, FilteringBehavior::EndpointIndependent);
+        let RouterSpec::Userspace(u) = cfg.nat["x"].to_spec().unwrap() else { panic!() };
+        assert_eq!(u.nat.mapping, MappingBehavior::EndpointIndependent);
+        assert_eq!(u.nat.filtering, FilteringBehavior::EndpointIndependent);
+        assert!(u.forwards.is_empty() && u.occupied.is_empty());
+    }
+
+    #[test]
+    fn parses_hard_nat_example() {
+        let cfg = Config::parse(include_str!("../../../examples/hard-nat.toml")).unwrap();
+        let RouterSpec::Userspace(u) = cfg.nat["cgnat-busy"].to_spec().unwrap() else { panic!() };
+        assert!(matches!(u.nat.ports, PortAllocation::Preserve { overload: Overload::Tuple, .. }));
+        assert_eq!(u.occupied.len(), 3);
+        assert_eq!(u.occupied[2].remote, "198.51.100.4:3478".parse().unwrap());
+        let RouterSpec::Userspace(f) = cfg.nat["sym-sequential-fwd"].to_spec().unwrap() else { panic!() };
+        assert_eq!(f.forwards, vec![41641]);
+    }
+
+    #[test]
+    fn overload_accepts_bools_and_modes() {
+        for (v, want) in [("true", Overload::Endpoint), ("false", Overload::None), ("\"endpoint\"", Overload::Endpoint)] {
+            let cfg = Config::parse(&format!("[nat.x]\noverload = {v}\n")).unwrap();
+            let RouterSpec::Userspace(u) = cfg.nat["x"].to_spec().unwrap() else { panic!() };
+            assert!(matches!(u.nat.ports, PortAllocation::Preserve { overload, .. } if overload == want), "{v}");
+        }
     }
 }

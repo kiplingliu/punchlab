@@ -67,6 +67,19 @@ ports    = "preserve"
 overload = false          # true: one internal port keeps its number for every destination
 fallback = "sequential"   # when the internal port is taken: sequential | random
 
+[nat.cgnat-busy]
+mapping   = "apdm"
+filtering = "apdf"
+ports     = "preserve"
+overload  = "tuple"       # Linux-style: reuse a port unless that exact (port, remote) is taken
+occupied  = [{ port = 41641, remotes = ["stun", "stun-alt", "service:3478"] }]
+
+[nat.forwarded]
+mapping   = "apdm"
+filtering = "apdf"
+ports     = "sequential"
+port_forward = [41641]    # forward to the same port on the host
+
 [nat.linux]
 kind = "kernel"           # Linux's own nftables masquerade, for comparison
 masquerade = "default"    # default | random | fully-random | persistent
@@ -81,6 +94,23 @@ public port for *every* destination is, to any outside observer,
 endpoint-independent. `punchlab probe` reports it as `eim`, which is correct
 per RFC 4787. The difference only shows when two internal hosts compete for
 the same port.
+
+Three options model what a NAT has seen before the trial, which is what
+decides whether an app's "public IP + my local port" guess (Tailscale, iroh)
+can work. See [`examples/hard-nat.toml`](examples/hard-nat.toml):
+
+* `overload = "tuple"`: port clashes are judged per (public port, remote
+  ip:port), as in Linux conntrack, so different hosts can share a public port
+  while talking to different remotes. Requires `apdm` + `apdf`.
+* `occupied`: mappings a neighbor (`10.0.x.99`, which doesn't exist) holds
+  from the start and never lets go of. Remotes are `ip:port` or `stun`,
+  `stun-alt`, `signal`, `service:<port>`. Entries the NAT couldn't reach by its
+  own rules are config errors.
+* `port_forward`: inbound packets to the port reach the host whatever the
+  filtering says. Like conntrack, the first one from a remote creates a mapping
+  so replies keep the port; but if the host already sent to that exact remote
+  through another port, replies keep using that one (Linux drops such packets
+  as a conntrack clash; either way the punch fails).
 
 ## Testing your own app
 
@@ -197,7 +227,8 @@ The crates:
 ## Limitations
 
 UDP over IPv4 only (TCP is NATed by the kernel, not emulated). No hairpinning,
-no IPv6, no fragmented UDP, one NAT layer, one public IP per NAT. Mapping
+no IPv6, no fragmented UDP, one NAT layer, one public IP per NAT, one real host
+per NAT (`occupied` stands in for neighbors). Mapping
 timeouts work but are not exercised by the probe (it would take minutes).
 
 ## License

@@ -7,7 +7,7 @@
 use crate::stun::{self, Change};
 use crate::topology::RouterSpec;
 use anyhow::{Context, Result, anyhow};
-use punchlab_nat::{FilteringBehavior, MappingBehavior, NatConfig, PortAllocation};
+use punchlab_nat::{FilteringBehavior, MappingBehavior, NatConfig, Overload, PortAllocation};
 use serde::Serialize;
 use std::net::{SocketAddrV4, UdpSocket};
 use std::time::Duration;
@@ -44,15 +44,19 @@ fn filtering_name(f: FilteringBehavior) -> &'static str {
 /// What the probe should observe for a profile, or `None` when we can't say
 /// in advance (kernel NAT).
 pub fn expected(spec: &RouterSpec) -> Option<Behavior> {
-    let RouterSpec::Userspace(c) = spec else { return None };
-    Some(expected_userspace(c))
+    let RouterSpec::Userspace(u) = spec else { return None };
+    Some(expected_userspace(&u.nat))
 }
 
 fn expected_userspace(c: &NatConfig) -> Behavior {
-    // A preserving NAT that overloads shows every destination the same port,
-    // which is exactly what endpoint-independent mapping looks like.
+    // A preserving NAT that overloads shows every destination the same port
+    // (with tuple overloading: as long as nobody else uses that tuple, true
+    // for the probe's fresh port), which is what endpoint-independent
+    // mapping looks like.
     let mapping = match c.ports {
-        PortAllocation::Preserve { overload: true, .. } => MappingBehavior::EndpointIndependent,
+        PortAllocation::Preserve { overload: Overload::Endpoint | Overload::Tuple, .. } => {
+            MappingBehavior::EndpointIndependent
+        }
         _ => c.mapping,
     };
     Behavior {
@@ -144,7 +148,7 @@ mod tests {
         let c = NatConfig {
             mapping: MappingBehavior::AddressAndPortDependent,
             ports: PortAllocation::Preserve {
-                overload: true,
+                overload: Overload::Endpoint,
                 fallback: Fallback::Sequential,
             },
             ..NatConfig::default()
@@ -152,7 +156,7 @@ mod tests {
         assert_eq!(expected_userspace(&c).mapping, "eim");
         let strict = NatConfig {
             ports: PortAllocation::Preserve {
-                overload: false,
+                overload: Overload::None,
                 fallback: Fallback::Sequential,
             },
             ..c

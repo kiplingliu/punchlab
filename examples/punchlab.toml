@@ -7,7 +7,7 @@
 #   mapping   = eim | adm | apdm          (RFC 4787 section 4.1)
 #   filtering = eif | adf | apdf          (RFC 4787 section 5)
 #   ports     = preserve | sequential | random
-#   overload  = true | false              (preserve: share a port across destinations?)
+#   overload  = true | false | "tuple"    (preserve: share a port across destinations? see hard-nat.toml)
 #   fallback  = sequential | random       (preserve: what to do when the port is taken)
 #   step      = 1..                       (sequential: port stride)
 #   port_range = [low, high], timeout_secs, inbound_refresh, seed

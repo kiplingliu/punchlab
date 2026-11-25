@@ -194,7 +194,7 @@ fn check() -> Result<()> {
         println!("{:<34} {}", format!("`{tool}` installed"), if found { "ok" } else { "MISSING" });
         ok &= found || tool == "nft";
     }
-    let r = Topology::build("check", &[RouterSpec::Userspace(NatConfig::default())], None);
+    let r = Topology::build("check", &[RouterSpec::Userspace(NatConfig::default().into())], None);
     println!("{:<34} {}", "namespaces + veth + TUN NAT", match &r {
         Ok(_) => "ok".into(),
         Err(e) => format!("FAILED: {e:#}"),

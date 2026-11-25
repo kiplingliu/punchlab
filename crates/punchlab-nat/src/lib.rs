@@ -16,6 +16,10 @@
 //!   sequential allocators make the next port guessable.
 //! * [`FilteringBehavior`] (section 5): which inbound packets are let through.
 //!
+//! Two extras model state a real NAT carries beyond its own rules:
+//! [`Nat::add_forward`] (a static port forward) and [`Nat::occupy`]
+//! (a mapping some other subscriber already holds, as on a busy CGNAT).
+//!
 //! Time is passed in by the caller as a [`Duration`] since some fixed start,
 //! so tests can drive a fake clock and nothing here ever sleeps.
 
@@ -58,17 +62,30 @@ pub enum Fallback {
     Random,
 }
 
+/// When a port-preserving allocator may reuse a public port that is
+/// already in use. RFC 4787 section 4.2.1 calls reuse "port overloading".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Overload {
+    /// Never: a public port belongs to exactly one mapping, so a second
+    /// destination from the same internal port gets the fallback.
+    None,
+    /// Reuse only for the *same* internal endpoint. One internal port keeps
+    /// its number for every destination; another host can't share it.
+    Endpoint,
+    /// Reuse whenever the exact (public port, remote ip:port) pair is unused,
+    /// even by another internal host, like Linux conntrack. Two hosts on
+    /// port 41641 then share public 41641 until they talk to the same remote,
+    /// and only that flow falls back. Requires address-and-port-dependent
+    /// mapping and filtering, so the remote alone picks the inbound target.
+    Tuple,
+}
+
 /// How a NAT picks the public port for a *new* mapping. RFC 4787 section 4.2.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PortAllocation {
-    /// Reuse the internal port number if possible.
-    ///
-    /// With `overload: true`, one internal endpoint keeps the same public port
-    /// for *every* destination, even under address-and-port-dependent mapping
-    /// (the flows are told apart by the remote address). Linux's own
-    /// masquerade behaves like this. With `overload: false`, a public port
-    /// belongs to exactly one mapping, so the second destination falls back.
-    Preserve { overload: bool, fallback: Fallback },
+    /// Reuse the internal port number if possible; [`Overload`] says when
+    /// a port already in use still counts as possible.
+    Preserve { overload: Overload, fallback: Fallback },
     /// Hand out ports in order: start, start+step, start+2*step, ...
     Sequential { step: u16 },
     /// Pick a random free port from the range.
@@ -148,6 +165,8 @@ pub fn mapping_key(
 struct Mapping {
     public_port: u16,
     last_active: Duration,
+    /// Never times out (see [`Nat::occupy`]).
+    pinned: bool,
     /// Remote endpoints this mapping has sent to, with the last send time.
     /// Filtering decisions are made against this set.
     sent_to: HashMap<SocketAddrV4, Duration>,
@@ -165,10 +184,13 @@ pub struct Nat {
     config: NatConfig,
     public_ip: Ipv4Addr,
     mappings: HashMap<MappingKey, Mapping>,
-    /// Which mappings use each public port. Invariant: every key listed
-    /// under one port has the same `internal` endpoint, so inbound packets
-    /// to a port always have exactly one possible destination.
+    /// Which mappings use each public port. Invariant: inbound packets to a
+    /// port always have at most one possible destination, because every key
+    /// listed under one port either has the same `internal` endpoint or (with
+    /// [`Overload::Tuple`]) a different remote endpoint.
     by_port: HashMap<u16, Vec<MappingKey>>,
+    /// Static port forwards: public port -> internal endpoint.
+    forwards: HashMap<u16, SocketAddrV4>,
     /// Cursor for the sequential allocator (and sequential fallback).
     next_seq: u32,
     rng: u64,
@@ -179,6 +201,13 @@ impl Nat {
     pub fn new(config: NatConfig, public_ip: Ipv4Addr) -> Self {
         assert!(config.port_range.0 <= config.port_range.1, "empty port range");
         assert!(config.port_range.0 > 0, "port 0 is not a valid public port");
+        if let PortAllocation::Preserve { overload: Overload::Tuple, .. } = config.ports {
+            assert!(
+                config.mapping == MappingBehavior::AddressAndPortDependent
+                    && config.filtering == FilteringBehavior::AddressAndPortDependent,
+                "tuple overloading needs APDM mapping and APDF filtering"
+            );
+        }
         let next_seq = config.port_range.0 as u32;
         // xorshift must not start at zero.
         let rng = config.seed | 1;
@@ -187,6 +216,7 @@ impl Nat {
             public_ip,
             mappings: HashMap::new(),
             by_port: HashMap::new(),
+            forwards: HashMap::new(),
             next_seq,
             rng,
             created: 0,
@@ -214,7 +244,7 @@ impl Nat {
         let timeout = self.config.timeout;
 
         if let Some(m) = self.mappings.get_mut(&key)
-            && is_live(m.last_active, now, timeout) {
+            && (m.pinned || is_live(m.last_active, now, timeout)) {
                 m.last_active = now;
                 m.sent_to.insert(remote, now);
                 return Some(SocketAddrV4::new(self.public_ip, m.public_port));
@@ -224,7 +254,12 @@ impl Nat {
         // dead mappings from holding on to ports.
         self.expire(now);
 
-        let port = self.allocate(internal)?;
+        let port = self.allocate(&key)?;
+        self.insert_mapping(key, port, remote, now, false);
+        Some(SocketAddrV4::new(self.public_ip, port))
+    }
+
+    fn insert_mapping(&mut self, key: MappingKey, port: u16, remote: SocketAddrV4, now: Duration, pinned: bool) {
         let mut sent_to = HashMap::new();
         sent_to.insert(remote, now);
         self.mappings.insert(
@@ -232,12 +267,42 @@ impl Nat {
             Mapping {
                 public_port: port,
                 last_active: now,
+                pinned,
                 sent_to,
             },
         );
         self.by_port.entry(port).or_default().push(key);
         self.created += 1;
-        Some(SocketAddrV4::new(self.public_ip, port))
+    }
+
+    /// Forward everything arriving at `public_port` to `internal`, like a
+    /// router's port-forwarding rule. Packets to it bypass filtering. As on
+    /// a real router, the first inbound packet from a remote also creates a
+    /// mapping on `public_port`, so replies to that remote keep the port.
+    /// New *outbound* flows still get ports from the allocator (a preserving
+    /// allocator may pick `public_port` for `internal`; no one else gets it).
+    pub fn add_forward(&mut self, public_port: u16, internal: SocketAddrV4) {
+        self.forwards.insert(public_port, internal);
+    }
+
+    /// Start with a mapping that another host already holds: `internal`
+    /// sent to `remote` and was given `public_port`. It never times out.
+    /// This models contention on a shared NAT (e.g. a neighbor's app on the
+    /// same port talking to the same servers) without simulating that host.
+    /// Returns `false`, changing nothing, if the mapping would break this
+    /// NAT's own rules (the port is forwarded elsewhere, or taken in a way
+    /// its overload mode doesn't allow).
+    pub fn occupy(&mut self, internal: SocketAddrV4, remote: SocketAddrV4, public_port: u16) -> bool {
+        let key = mapping_key(self.config.mapping, internal, remote);
+        let overload = match self.config.ports {
+            PortAllocation::Preserve { overload, .. } => overload,
+            _ => Overload::None,
+        };
+        if public_port == 0 || self.mappings.contains_key(&key) || !self.port_free(public_port, &key, overload) {
+            return false;
+        }
+        self.insert_mapping(key, public_port, remote, Duration::ZERO, true);
+        true
     }
 
     /// A packet from `remote` arrived at our public port `public_port`.
@@ -250,14 +315,15 @@ impl Nat {
     ) -> Option<SocketAddrV4> {
         let timeout = self.config.timeout;
         let filtering = self.config.filtering;
-        let keys = self.by_port.get(&public_port)?;
+        let keys = self.by_port.get(&public_port).map(Vec::as_slice).unwrap_or_default();
 
         for key in keys {
             let m = self.mappings.get_mut(key).expect("by_port and mappings agree");
-            if !is_live(m.last_active, now, timeout) {
+            let pinned = m.pinned;
+            if !pinned && !is_live(m.last_active, now, timeout) {
                 continue;
             }
-            let live = |t: &Duration| is_live(*t, now, timeout);
+            let live = |t: &Duration| pinned || is_live(*t, now, timeout);
             let allowed = match filtering {
                 FilteringBehavior::EndpointIndependent => true,
                 FilteringBehavior::AddressDependent => m
@@ -275,7 +341,23 @@ impl Nat {
                 return Some(key.internal);
             }
         }
-        None
+
+        // A port forward lets the packet in anyway, and (like conntrack)
+        // remembers the flow so replies leave from the same public port.
+        let target = *self.forwards.get(&public_port)?;
+        self.expire(now);
+        let key = mapping_key(self.config.mapping, target, remote);
+        match self.mappings.get_mut(&key) {
+            Some(m) if m.public_port == public_port => {
+                m.last_active = now;
+                m.sent_to.insert(remote, now);
+            }
+            // Under EIM/ADM this flow's key may already own another public
+            // port. One key can't have two ports, so deliver untracked.
+            Some(_) => {}
+            None => self.insert_mapping(key, public_port, remote, now, false),
+        }
+        Some(target)
     }
 
     /// Remove every mapping (and filter entry) that has timed out.
@@ -283,7 +365,9 @@ impl Nat {
         let timeout = self.config.timeout;
         let by_port = &mut self.by_port;
         self.mappings.retain(|key, m| {
-            if is_live(m.last_active, now, timeout) {
+            if m.pinned {
+                true
+            } else if is_live(m.last_active, now, timeout) {
                 m.sent_to.retain(|_, t| is_live(*t, now, timeout));
                 true
             } else {
@@ -317,11 +401,11 @@ impl Nat {
         v
     }
 
-    fn allocate(&mut self, internal: SocketAddrV4) -> Option<u16> {
+    fn allocate(&mut self, key: &MappingKey) -> Option<u16> {
         match self.config.ports {
             PortAllocation::Preserve { overload, fallback } => {
-                let want = internal.port();
-                if want != 0 && self.port_free(want, internal, overload) {
+                let want = key.internal.port();
+                if want != 0 && self.port_free(want, key, overload) {
                     return Some(want);
                 }
                 match fallback {
@@ -334,13 +418,26 @@ impl Nat {
         }
     }
 
-    /// Can a new mapping for `internal` use `port`? A port is free if nobody
-    /// uses it, or (when overloading) if only `internal` itself uses it.
-    fn port_free(&self, port: u16, internal: SocketAddrV4, overload: bool) -> bool {
-        match self.by_port.get(&port) {
-            None => true,
-            Some(keys) => overload && keys.iter().all(|k| k.internal == internal),
+    /// Can a new mapping `key` use `port`? Never if the port is forwarded to
+    /// someone else. Otherwise yes if nobody uses it, or if every current
+    /// user is compatible under `overload`.
+    fn port_free(&self, port: u16, key: &MappingKey, overload: Overload) -> bool {
+        if self.forwards.get(&port).is_some_and(|t| *t != key.internal) {
+            return false;
         }
+        let Some(keys) = self.by_port.get(&port) else { return true };
+        match overload {
+            Overload::None => false,
+            Overload::Endpoint => keys.iter().all(|k| k.internal == key.internal),
+            Overload::Tuple => keys
+                .iter()
+                .all(|k| (k.remote_ip, k.remote_port) != (key.remote_ip, key.remote_port)),
+        }
+    }
+
+    /// Unused and not reserved by a forward: fair game for the allocators.
+    fn unused(&self, port: u16) -> bool {
+        !self.by_port.contains_key(&port) && !self.forwards.contains_key(&port)
     }
 
     fn range_len(&self) -> u32 {
@@ -360,7 +457,7 @@ impl Nat {
         for _ in 0..self.range_len() {
             let cand = self.wrap(self.next_seq);
             self.next_seq = self.wrap(self.next_seq + step as u32) as u32;
-            if !self.by_port.contains_key(&cand) {
+            if self.unused(cand) {
                 return Some(cand);
             }
         }
@@ -371,7 +468,7 @@ impl Nat {
         for _ in 0..64 {
             let r = self.next_rand() as u32;
             let cand = self.wrap(self.config.port_range.0 as u32 + r % self.range_len());
-            if !self.by_port.contains_key(&cand) {
+            if self.unused(cand) {
                 return Some(cand);
             }
         }
@@ -382,7 +479,7 @@ impl Nat {
     fn linear_scan(&self, start: u32) -> Option<u16> {
         (0..self.range_len())
             .map(|i| self.wrap(start + i))
-            .find(|p| !self.by_port.contains_key(p))
+            .find(|p| self.unused(*p))
     }
 
     /// xorshift64: tiny, deterministic, good enough for picking ports.
@@ -488,6 +585,10 @@ mod tests {
     // ---- Port allocation (RFC 4787 section 4.2) ----
 
     fn preserve(overload: bool) -> PortAllocation {
+        preserve_with(if overload { Overload::Endpoint } else { Overload::None })
+    }
+
+    fn preserve_with(overload: Overload) -> PortAllocation {
         PortAllocation::Preserve {
             overload,
             fallback: Fallback::Sequential,
@@ -619,6 +720,104 @@ mod tests {
         nat.translate_outbound(addr("10.0.0.2:5000"), addr("192.0.2.9:6000"), T0);
         assert!(nat.translate_inbound(addr("192.0.2.9:6000"), 5000, T0).is_some());
         assert!(nat.translate_inbound(addr("192.0.2.66:6000"), 5000, T0).is_none());
+    }
+
+    // ---- Tuple overloading, occupied ports, forwards ----
+
+    const STUN1: &str = "198.51.100.2:3478";
+    const STUN2: &str = "198.51.100.3:3478";
+    const PEER: &str = "198.51.100.12:41641";
+
+    fn tuple_nat() -> Nat {
+        nat(M::AddressAndPortDependent, F::AddressAndPortDependent, preserve_with(Overload::Tuple))
+    }
+
+    #[test]
+    fn tuple_overload_lets_two_hosts_share_a_port() {
+        let mut nat = tuple_nat();
+        let a = nat.translate_outbound(addr("10.0.0.2:41641"), addr(STUN1), T0).unwrap();
+        let b = nat.translate_outbound(addr("10.0.0.3:41641"), addr(STUN2), T0).unwrap();
+        assert_eq!((a.port(), b.port()), (41641, 41641));
+        // The remote alone decides who gets an inbound packet.
+        assert_eq!(nat.translate_inbound(addr(STUN1), 41641, T0), Some(addr("10.0.0.2:41641")));
+        assert_eq!(nat.translate_inbound(addr(STUN2), 41641, T0), Some(addr("10.0.0.3:41641")));
+    }
+
+    #[test]
+    fn tuple_overload_falls_back_only_for_the_contended_remote() {
+        let mut nat = tuple_nat();
+        nat.translate_outbound(addr("10.0.0.3:41641"), addr(STUN1), T0);
+        let clash = nat.translate_outbound(addr("10.0.0.2:41641"), addr(STUN1), T0).unwrap();
+        let fresh = nat.translate_outbound(addr("10.0.0.2:41641"), addr(PEER), T0).unwrap();
+        assert_ne!(clash.port(), 41641, "same remote, same port: must fall back");
+        assert_eq!(fresh.port(), 41641, "a remote nobody uses gets the preserved port");
+    }
+
+    #[test]
+    #[should_panic(expected = "tuple overloading")]
+    fn tuple_overload_needs_apdm_and_apdf() {
+        nat(M::AddressAndPortDependent, F::EndpointIndependent, preserve_with(Overload::Tuple));
+    }
+
+    #[test]
+    fn occupied_port_is_pinned_and_blocks_only_its_tuple() {
+        // A neighbor's app on :41641 already talks to both STUN servers. Our
+        // host sees fallback ports from STUN (looks like a hard NAT), but its
+        // peer gets 41641: exactly the case Tailscale's local-port guess wins.
+        let mut nat = tuple_nat();
+        for r in [STUN1, STUN2] {
+            assert!(nat.occupy(addr("10.0.0.99:41641"), addr(r), 41641));
+        }
+        let later = secs(10_000);
+        let s1 = nat.translate_outbound(addr("10.0.0.2:41641"), addr(STUN1), later).unwrap();
+        let s2 = nat.translate_outbound(addr("10.0.0.2:41641"), addr(STUN2), later).unwrap();
+        let peer = nat.translate_outbound(addr("10.0.0.2:41641"), addr(PEER), later).unwrap();
+        assert!(s1.port() != 41641 && s2.port() != 41641 && s1 != s2);
+        assert_eq!(peer.port(), 41641);
+        assert_eq!(nat.translate_inbound(addr(STUN1), 41641, later), Some(addr("10.0.0.99:41641")));
+    }
+
+    #[test]
+    fn occupy_rejects_states_the_nat_could_not_reach() {
+        let mut nat = nat(M::AddressAndPortDependent, F::AddressAndPortDependent, preserve(false));
+        assert!(nat.occupy(addr("10.0.0.99:41641"), addr(STUN1), 41641));
+        assert!(!nat.occupy(addr("10.0.0.99:41641"), addr(STUN1), 41641), "duplicate");
+        assert!(!nat.occupy(addr("10.0.0.98:41641"), addr(STUN2), 41641), "no overloading here");
+        nat.add_forward(5000, addr("10.0.0.2:5000"));
+        assert!(!nat.occupy(addr("10.0.0.99:5000"), addr(STUN1), 5000), "forwarded elsewhere");
+    }
+
+    fn forward_nat() -> Nat {
+        let mut nat = nat(M::AddressAndPortDependent, F::AddressAndPortDependent, PortAllocation::Sequential { step: 1 });
+        nat.add_forward(41641, addr("10.0.0.2:41641"));
+        nat
+    }
+
+    #[test]
+    fn port_forward_admits_strangers_and_replies_keep_the_port() {
+        let mut nat = forward_nat();
+        let stun = nat.translate_outbound(addr("10.0.0.2:41641"), addr(STUN1), T0).unwrap();
+        assert_eq!(stun.port(), 40000, "outbound flows still use the allocator");
+        assert_eq!(nat.translate_inbound(addr(PEER), 41641, T0), Some(addr("10.0.0.2:41641")));
+        let reply = nat.translate_outbound(addr("10.0.0.2:41641"), addr(PEER), T0).unwrap();
+        assert_eq!(reply.port(), 41641, "conntrack-like: the reply leaves from the forwarded port");
+        assert!(nat.translate_inbound(addr(PEER), 41642, T0).is_none());
+    }
+
+    #[test]
+    fn forwarded_port_is_never_given_to_others() {
+        let mut nat = Nat::new(
+            NatConfig {
+                ports: PortAllocation::Sequential { step: 1 },
+                port_range: (41641, 41642),
+                ..NatConfig::default()
+            },
+            PUBLIC,
+        );
+        nat.add_forward(41641, addr("10.0.0.2:41641"));
+        let a = nat.translate_outbound(addr("10.0.0.3:5000"), addr(STUN1), T0).unwrap();
+        assert_eq!(a.port(), 41642);
+        assert!(nat.translate_outbound(addr("10.0.0.3:5001"), addr(STUN1), T0).is_none());
     }
 
     // ---- Timeouts (RFC 4787 REQ-5, REQ-6) ----

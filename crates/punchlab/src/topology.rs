@@ -14,7 +14,7 @@
 use crate::ns::NetNs;
 use crate::router::{NatHandle, NatStats, TUN_NAME};
 use anyhow::{Context, Result};
-use punchlab_nat::NatConfig;
+use punchlab_nat::{Nat, NatConfig};
 use std::fs::File;
 use std::net::{Ipv4Addr, SocketAddrV4};
 use std::path::Path;
@@ -51,9 +51,60 @@ const INPUT_FIREWALL: &str = "chain input { type filter hook input priority filt
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RouterSpec {
     /// PunchLab's own NAT, configured per RFC 4787.
-    Userspace(NatConfig),
+    Userspace(UserspaceSpec),
     /// The Linux kernel's nftables masquerade, for comparison.
     Kernel(Masquerade),
+}
+
+/// PunchLab's own NAT: its rules plus state that depends on the LAN.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UserspaceSpec {
+    pub nat: NatConfig,
+    /// Public ports forwarded to the same port on the site's host.
+    pub forwards: Vec<u16>,
+    /// Mappings held by a neighbor ([`NEIGHBOR_HOST`]) from the start.
+    pub occupied: Vec<Occupied>,
+}
+
+/// One pre-existing mapping: the neighbor's `port` talked to `remote` and
+/// was given public `port`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Occupied {
+    pub port: u16,
+    pub remote: SocketAddrV4,
+}
+
+/// Last octet of the fictitious neighbor behind each NAT that holds the
+/// `occupied` mappings (10.0.i.99). Nothing runs there; packets for it die.
+pub const NEIGHBOR_HOST: u8 = 99;
+
+impl From<NatConfig> for UserspaceSpec {
+    fn from(nat: NatConfig) -> Self {
+        UserspaceSpec { nat, forwards: Vec::new(), occupied: Vec::new() }
+    }
+}
+
+impl UserspaceSpec {
+    /// Build the NAT for a site whose host is `host_ip`. Fails if an
+    /// `occupied` entry contradicts the NAT's own rules.
+    pub fn build(&self, public_ip: Ipv4Addr, host_ip: Ipv4Addr) -> Result<Nat> {
+        let mut nat = Nat::new(self.nat.clone(), public_ip);
+        for &port in &self.forwards {
+            nat.add_forward(port, SocketAddrV4::new(host_ip, port));
+        }
+        let o = host_ip.octets();
+        let neighbor = Ipv4Addr::new(o[0], o[1], o[2], NEIGHBOR_HOST);
+        for occ in &self.occupied {
+            if !nat.occupy(SocketAddrV4::new(neighbor, occ.port), occ.remote, occ.port) {
+                anyhow::bail!(
+                    "occupied port {} toward {} is impossible on this NAT (forwarded, or taken in a way its overload mode forbids)",
+                    occ.port,
+                    occ.remote
+                );
+            }
+        }
+        Ok(nat)
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
@@ -146,8 +197,9 @@ impl Topology {
         r.sysctl(&["net.ipv4.ip_forward=1"])?;
 
         let nat = match spec {
-            RouterSpec::Userspace(cfg) => {
-                let handle = NatHandle::start(r.handle()?, cfg.clone(), public_ip, (lan_net, 24), log)?;
+            RouterSpec::Userspace(spec) => {
+                let nat = spec.build(public_ip, host_ip)?;
+                let handle = NatHandle::start(r.handle()?, nat, (lan_net, 24), log)?;
                 // Send UDP arriving from either side into the TUN instead of
                 // forwarding it. The `local` table moves from priority 0 to
                 // 100 so that even packets addressed to our own public IP go

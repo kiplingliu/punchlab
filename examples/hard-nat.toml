@@ -1,0 +1,69 @@
+# NATs aimed at the "local port" hard-NAT heuristic in Tailscale and iroh:
+# when STUN servers see different public ports (a "hard" NAT) and the app is
+# bound to a fixed port (Tailscale: 41641), advertise public-IP:<that port>
+# as an extra candidate. That guess is right on NATs that keep the local port
+# for a *new* destination even though they changed it for some others.
+#
+#   punchlab run -c examples/hard-nat.toml --app-config adapters/tailscale/app-multistun.toml --timeout 30
+#
+# New keys (userspace profiles):
+#   overload = "tuple"           Linux-conntrack-style port overloading: a port is
+#                                reused unless that exact (port, remote) is taken,
+#                                even by another host. Needs mapping = "apdm" and
+#                                filtering = "apdf".
+#   port_forward = [41641]       forward to the same port on the host; replies to
+#                                a forwarded flow keep the port (like conntrack)
+#   occupied = [{ port, remotes }]
+#                                mappings a neighbor (10.0.x.99) already holds when
+#                                the trial starts. remotes: "ip:port", "stun",
+#                                "stun-alt", "signal", "service:<port>"
+
+[run]
+timeout_secs = 30
+trials = 1
+jobs = 4
+
+# --- Context: the same profiles as in punchlab.toml ---
+
+[nat.port-restricted]
+description = "Home router, replies only from ip:port we contacted"
+mapping = "eim"
+filtering = "apdf"
+ports = "preserve"
+
+[nat.sym-sequential]
+description = "Symmetric, ports handed out in order (common in CGNAT)"
+mapping = "apdm"
+filtering = "apdf"
+ports = "sequential"
+port_range = [20000, 60000]
+
+# --- Where the local-port guess can win ---
+
+[nat.cgnat-tuple]
+description = "CGNAT with Linux-style port overloading, no contention (control)"
+mapping = "apdm"
+filtering = "apdf"
+ports = "preserve"
+overload = "tuple"
+port_range = [20000, 60000]
+
+[nat.cgnat-busy]
+description = "Same CGNAT, but a neighbor's :41641 already talks to every STUN server"
+mapping = "apdm"
+filtering = "apdf"
+ports = "preserve"
+overload = "tuple"
+port_range = [20000, 60000]
+# Another subscriber runs Tailscale too, against the same STUN servers
+# (PunchLab's two, plus headscale's at 198.51.100.4). Every STUN server sees
+# us on a fallback port; the peer, which nobody else talks to, gets 41641.
+occupied = [{ port = 41641, remotes = ["stun", "stun-alt", "service:3478"] }]
+
+[nat.sym-sequential-fwd]
+description = "Sequential symmetric NAT with 41641 forwarded to the host"
+mapping = "apdm"
+filtering = "apdf"
+ports = "sequential"
+port_range = [20000, 60000]
+port_forward = [41641]
