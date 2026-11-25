@@ -1,0 +1,10 @@
+# PunchLab app config for iroh. Run ./setup.sh once, then from the repo root:
+#   punchlab run -c examples/punchlab.toml --app-config adapters/iroh/app.toml
+[app]
+name = "iroh-1.5"
+cmd = "exec \"$PUNCHLAB_APP_DIR/target/release/punchlab-iroh\""
+
+[[app.service]]
+name = "iroh-relay"
+cmd = "exec \"$PUNCHLAB_APP_DIR/run-relay.sh\""
+ready = "tcp:443"

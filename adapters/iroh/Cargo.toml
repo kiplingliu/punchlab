@@ -1,0 +1,18 @@
+[package]
+name = "punchlab-iroh"
+version = "0.1.0"
+edition = "2024"
+description = "PunchLab adapter: tests iroh hole punching"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Deliberately not part of the main workspace: iroh's dependency tree is large
+# and the core tool shouldn't need it.
+[workspace]
+
+[dependencies]
+iroh = "1.5"
+anyhow = "1"
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+rustls-pki-types = { version = "1", features = ["std"] }
