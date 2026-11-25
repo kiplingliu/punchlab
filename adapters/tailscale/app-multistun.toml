@@ -1,0 +1,13 @@
+# Like app.toml, but Tailscale also sees PunchLab's two STUN IPs, so netcheck
+# can tell its mapping varies by destination (a "hard NAT"), as production
+# Tailscale can with its many DERP regions. That enables magicsock's
+# hard-NAT heuristic: advertising public-IP:41641 as an extra endpoint.
+#   punchlab run -c examples/punchlab.toml --app-config adapters/tailscale/app-multistun.toml --timeout 30
+[app]
+name = "tailscale-1.104-multistun"
+cmd = "exec \"$PUNCHLAB_APP_DIR/peer.sh\""
+
+[[app.service]]
+name = "headscale"
+cmd = "PUNCHLAB_TS_STUN=multi exec \"$PUNCHLAB_APP_DIR/run-headscale.sh\""
+ready = "tcp:443"

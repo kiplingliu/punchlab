@@ -1,0 +1,12 @@
+# PunchLab app config for Tailscale + headscale, as in a default install:
+# one DERP region with one STUN server. Run ./setup.sh once, then from the
+# repo root:
+#   punchlab run -c examples/punchlab.toml --app-config adapters/tailscale/app.toml --timeout 30
+[app]
+name = "tailscale-1.104"
+cmd = "exec \"$PUNCHLAB_APP_DIR/peer.sh\""
+
+[[app.service]]
+name = "headscale"
+cmd = "exec \"$PUNCHLAB_APP_DIR/run-headscale.sh\""
+ready = "tcp:443"

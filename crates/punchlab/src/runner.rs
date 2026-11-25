@@ -21,10 +21,13 @@
 //! | `PUNCHLAB_STATE_DIR`      | a private scratch dir  |
 //! | `PUNCHLAB_SERVICE_IP`     | `198.51.100.4`         |
 //! | `PUNCHLAB_APP_DIR`        | dir of the app config  |
+//! | `PUNCHLAB_SHARED_DIR`     | one dir per trial, shared by both sides and all services |
 //!
 //! Servers listed as `[[app.service]]` are started in the WAN namespace
-//! first (with `PUNCHLAB_SERVICE_IP`, `PUNCHLAB_APP_DIR` and their own
-//! `PUNCHLAB_STATE_DIR`), and killed when the trial ends.
+//! first (with `PUNCHLAB_SERVICE_IP`, `PUNCHLAB_APP_DIR`, `PUNCHLAB_SHARED_DIR`
+//! and their own `PUNCHLAB_STATE_DIR`), and killed when the trial ends.
+//! A service can hand data to the apps (e.g. a login key) by writing a file
+//! into the shared dir; apps should wait for it to appear.
 //!
 //! The app's last stdout line that parses as a JSON object with a
 //! `connected` field is its result: `{"connected":true,"direct":true,"time_ms":412}`.
@@ -101,6 +104,11 @@ impl Drop for AppServices {
     }
 }
 
+/// The per-trial directory that services and both app sides all see.
+fn shared_dir(trial_dir: &Path) -> PathBuf {
+    trial_dir.join("shared")
+}
+
 fn start_app_services(wan: &NetNs, app: &App, dir: &Path) -> Result<AppServices> {
     let mut running = AppServices(Vec::new());
     for svc in &app.services {
@@ -114,6 +122,7 @@ fn start_app_services(wan: &NetNs, app: &App, dir: &Path) -> Result<AppServices>
             .env("PUNCHLAB_SERVICE_IP", topology::SERVICE_IP.to_string())
             .env("PUNCHLAB_APP_DIR", &app.dir)
             .env("PUNCHLAB_STATE_DIR", state.canonicalize()?)
+            .env("PUNCHLAB_SHARED_DIR", shared_dir(dir).canonicalize()?)
             .stdin(Stdio::null())
             .stdout(File::create(&log)?)
             .stderr(File::create(&log)?.try_clone()?)
@@ -307,7 +316,7 @@ fn trial_inner(
     dir: &Path,
     result: &mut TrialResult,
 ) -> Result<()> {
-    std::fs::create_dir_all(dir)?;
+    std::fs::create_dir_all(shared_dir(dir))?;
     let mut topo = Topology::build(&format!("t{}", spec.index), specs, Some(dir))?;
     let services = Services::start(&topo.wan)?;
     let app_services = start_app_services(&topo.wan, &opts.app, dir)?;
@@ -319,6 +328,7 @@ fn trial_inner(
         let mut env = app_env(&topo, i, &roles, &session, names[i], spec.strategy, opts.timeout, dir)?;
         env.push(("PUNCHLAB_SERVICE_IP".into(), topology::SERVICE_IP.to_string()));
         env.push(("PUNCHLAB_APP_DIR".into(), opts.app.dir.display().to_string()));
+        env.push(("PUNCHLAB_SHARED_DIR".into(), shared_dir(dir).canonicalize()?.display().to_string()));
         children.push(launch(&topo.hosts[i], &opts.app, &env, dir, roles[i])?);
     }
     let deadline = Instant::now() + opts.timeout + Duration::from_secs(5);

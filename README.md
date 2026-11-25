@@ -97,6 +97,7 @@ each peer's namespace with these variables:
 | `PUNCHLAB_NAT` | this side's NAT profile name |
 | `PUNCHLAB_TIMEOUT_MS` | how long the app has |
 | `PUNCHLAB_STATE_DIR` | private scratch directory |
+| `PUNCHLAB_SHARED_DIR` | per-trial directory shared by both sides and all services |
 
 The app reports by printing a JSON line to stdout (the last one wins):
 
@@ -113,8 +114,10 @@ started don't leak. See [`adapters/template.sh`](adapters/template.sh).
 If the app needs its own servers on the internet side (a relay, a control
 server), list them as services. PunchLab starts them in the WAN namespace
 before each trial, waits until `ready` accepts TCP connections, and kills
-them afterwards. They and the app see `PUNCHLAB_SERVICE_IP` (`198.51.100.4`)
-and `PUNCHLAB_APP_DIR` (the directory of the file the `[app]` table came from).
+them afterwards. They and the app see `PUNCHLAB_SERVICE_IP` (`198.51.100.4`),
+`PUNCHLAB_APP_DIR` (the directory of the file the `[app]` table came from) and
+`PUNCHLAB_SHARED_DIR`. A service hands data to the peers (say, a login key)
+by writing a file there; the peers wait for it to appear.
 
 ```toml
 [app]
@@ -129,7 +132,8 @@ ready = "tcp:443"
 
 An `[app]` table can live in its own file next to the adapter and be combined
 with any NAT config: `punchlab run -c nats.toml --app-config adapters/iroh/app.toml`.
-See [`adapters/iroh`](adapters/iroh) for a complete example, with results.
+See [`adapters/iroh`](adapters/iroh) and [`adapters/tailscale`](adapters/tailscale)
+(Tailscale + headscale) for complete examples, with results.
 
 The servers on the WAN live at fixed addresses: signaling `198.51.100.1:7000`,
 STUN `198.51.100.2:3478` and `198.51.100.3:3479` (all four combinations),
