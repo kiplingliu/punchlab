@@ -83,4 +83,4 @@ Connect times are about 5–7 s, almost all of it tailscaled startup and
 registration (`up_ms` in each side's report); once both sides are in the
 netmap, the direct path is usually found within 1–2 s.
 
-Raw results: `punchlab-results/tailscale-app{,-multistun}/results.json`.
+Raw results: [`results/2026-11-24`](../../results/2026-11-24/MANIFEST.md).

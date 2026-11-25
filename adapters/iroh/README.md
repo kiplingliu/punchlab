@@ -26,6 +26,9 @@ No n0 infrastructure is used (preset `Minimal`, no DNS/pkarr address lookup).
 
 ## Results (PunchLab example NATs, 15 s, then 30 s x 3 trials for the hard pairs)
 
+Re-run 2026-11-24 at 30 s with the same outcome in every cell; raw results in
+[`results/2026-11-24`](../../results/2026-11-24/MANIFEST.md).
+
 All 45 pairs connected; 23 direct, 22 relayed. Cell for cell this is
 **identical to the reference peer's `basic` strategy**, i.e. iroh does no
 port prediction in this setup. The 6 pairs where the reference peer's

@@ -1,0 +1,14 @@
+
+== app: 23 direct, 22 relay, 0 connected (method unknown), 0 failed of 45 trials ==
+                               full-cone           restricted      port-restricted         sym-preserve  sym-preserve-strict       sym-sequential           sym-random                linux         linux-random
+full-cone                       D 5503ms             D 6503ms             D 5548ms             D 6494ms             D 6548ms             D 6495ms             D 6486ms             D 5521ms             D 6002ms
+restricted                      D 6503ms             D 5679ms             D 6035ms             D 6943ms             D 6584ms             D 7475ms             D 6476ms             D 6261ms             D 6431ms
+port-restricted                 D 5548ms             D 6035ms             D 6446ms             D 6085ms             R 4602ms             R 5532ms             R 5415ms             D 5786ms             R 5518ms
+sym-preserve                    D 6494ms             D 6943ms             D 6085ms             D 5816ms             R 5537ms             R 5819ms             R 5560ms             D 6032ms             R 5512ms
+sym-preserve-strict             D 6548ms             D 6584ms             R 4602ms             R 5537ms             R 5489ms             R 5474ms             R 5521ms             R 5591ms             R 5474ms
+sym-sequential                  D 6495ms             D 7475ms             R 5532ms             R 5819ms             R 5474ms             R 6222ms             R 5623ms             R 5608ms             R 6278ms
+sym-random                      D 6486ms             D 6476ms             R 5415ms             R 5560ms             R 5521ms             R 5623ms             R 6113ms             R 5008ms             R 5517ms
+linux                           D 5521ms             D 6261ms             D 5786ms             D 6032ms             R 5591ms             R 5608ms             R 5008ms             D 6034ms             R 5448ms
+linux-random                    D 6002ms             D 6431ms             R 5518ms             R 5512ms             R 5474ms             R 6278ms             R 5517ms             R 5448ms             R 5812ms
+
+D = direct, R = relayed, C = connected (method unknown), F = failed; times are medians.

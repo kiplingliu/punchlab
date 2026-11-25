@@ -1,0 +1,38 @@
+
+== basic: 23 direct, 22 relay, 0 connected (method unknown), 0 failed of 45 trials ==
+                               full-cone           restricted      port-restricted         sym-preserve  sym-preserve-strict       sym-sequential           sym-random                linux         linux-random
+full-cone                         D 20ms               D 19ms               D 19ms               D 18ms               D 19ms               D 19ms               D 21ms               D 19ms               D 19ms
+restricted                        D 19ms               D 18ms               D 18ms               D 18ms               D 74ms               D 19ms               D 80ms               D 19ms               D 20ms
+port-restricted                   D 19ms               D 18ms               D 18ms               D 19ms             R 8053ms             R 8054ms             R 8051ms               D 19ms             R 8058ms
+sym-preserve                      D 18ms               D 18ms               D 19ms               D 18ms             R 8053ms             R 8045ms             R 8056ms               D 17ms             R 8045ms
+sym-preserve-strict               D 19ms               D 74ms             R 8053ms             R 8053ms             R 8061ms             R 8054ms             R 8053ms             R 8062ms             R 8054ms
+sym-sequential                    D 19ms               D 19ms             R 8054ms             R 8045ms             R 8054ms             R 8048ms             R 8057ms             R 8055ms             R 8051ms
+sym-random                        D 21ms               D 80ms             R 8051ms             R 8056ms             R 8053ms             R 8057ms             R 8051ms             R 8048ms             R 8049ms
+linux                             D 19ms               D 19ms               D 19ms               D 17ms             R 8062ms             R 8055ms             R 8048ms               D 19ms             R 8055ms
+linux-random                      D 19ms               D 20ms             R 8058ms             R 8045ms             R 8054ms             R 8051ms             R 8049ms             R 8055ms             R 8049ms
+
+== predict: 29 direct, 16 relay, 0 connected (method unknown), 0 failed of 45 trials ==
+                               full-cone           restricted      port-restricted         sym-preserve  sym-preserve-strict       sym-sequential           sym-random                linux         linux-random
+full-cone                         D 20ms               D 19ms               D 19ms               D 19ms               D 20ms               D 20ms               D 21ms               D 19ms               D 19ms
+restricted                        D 19ms               D 20ms               D 19ms               D 19ms               D 20ms               D 21ms               D 74ms               D 19ms               D 71ms
+port-restricted                   D 19ms               D 19ms               D 20ms               D 19ms               D 21ms               D 20ms             R 8050ms               D 18ms             R 8052ms
+sym-preserve                      D 19ms               D 19ms               D 19ms               D 19ms               D 22ms               D 22ms             R 8051ms               D 19ms             R 8047ms
+sym-preserve-strict               D 20ms               D 20ms               D 21ms               D 22ms             R 8055ms             R 8048ms             R 8051ms               D 19ms             R 8056ms
+sym-sequential                    D 20ms               D 21ms               D 20ms               D 22ms             R 8048ms             R 8054ms             R 8051ms               D 19ms             R 8052ms
+sym-random                        D 21ms               D 74ms             R 8050ms             R 8051ms             R 8051ms             R 8051ms             R 8051ms             R 8053ms             R 8054ms
+linux                             D 19ms               D 19ms               D 18ms               D 19ms               D 19ms               D 19ms             R 8053ms               D 20ms             R 8048ms
+linux-random                      D 19ms               D 71ms             R 8052ms             R 8047ms             R 8056ms             R 8052ms             R 8054ms             R 8048ms             R 8051ms
+
+== changes from basic to predict ==
+                               full-cone           restricted      port-restricted         sym-preserve  sym-preserve-strict       sym-sequential           sym-random                linux         linux-random
+full-cone                              ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·
+restricted                             ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·
+port-restricted                        ·                    ·                    ·                    ·                  R→D                  R→D                    ·                    ·                    ·
+sym-preserve                           ·                    ·                    ·                    ·                  R→D                  R→D                    ·                    ·                    ·
+sym-preserve-strict                    ·                    ·                  R→D                  R→D                    ·                    ·                    ·                  R→D                    ·
+sym-sequential                         ·                    ·                  R→D                  R→D                    ·                    ·                    ·                  R→D                    ·
+sym-random                             ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·
+linux                                  ·                    ·                    ·                    ·                  R→D                  R→D                    ·                    ·                    ·
+linux-random                           ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·                    ·
+
+D = direct, R = relayed, C = connected (method unknown), F = failed; times are medians.

@@ -1,0 +1,3078 @@
+[
+  {
+    "nat_a": "full-cone",
+    "nat_b": "full-cone",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 302,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 302,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 279,
+        "connected": true,
+        "direct": true,
+        "online_ms": 255,
+        "own_addrs": [
+          "10.0.1.2:38947",
+          "198.51.100.11:38947"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:43665)"
+        ],
+        "selected_path": "Ip(198.51.100.12:43665)",
+        "time_ms": 302
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 281,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 260,
+        "connected": true,
+        "direct": true,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.2.2:43665",
+          "198.51.100.12:43665"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:38947)"
+        ],
+        "selected_path": "Ip(198.51.100.11:38947)",
+        "time_ms": 281
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 32,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 31,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "restricted",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 297,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 297,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 274,
+        "connected": true,
+        "direct": true,
+        "online_ms": 258,
+        "own_addrs": [
+          "10.0.1.2:48601",
+          "198.51.100.11:48601"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:56537)"
+        ],
+        "selected_path": "Ip(198.51.100.12:56537)",
+        "time_ms": 297
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": true,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.2.2:56537",
+          "198.51.100.12:56537"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:48601)"
+        ],
+        "selected_path": "Ip(198.51.100.11:48601)",
+        "time_ms": 284
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 32,
+        "inbound": 24,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "port-restricted",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 299,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 299,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 278,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:34324",
+          "198.51.100.11:34324"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:48449)"
+        ],
+        "selected_path": "Ip(198.51.100.12:48449)",
+        "time_ms": 299
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 282,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": true,
+        "online_ms": 257,
+        "own_addrs": [
+          "10.0.2.2:48449",
+          "198.51.100.12:48449"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:34324)"
+        ],
+        "selected_path": "Ip(198.51.100.11:34324)",
+        "time_ms": 282
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 24,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "sym-preserve",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 284,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": true,
+        "online_ms": 215,
+        "own_addrs": [
+          "10.0.1.2:40562",
+          "198.51.100.11:40562"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:33571)"
+        ],
+        "selected_path": "Ip(198.51.100.12:33571)",
+        "time_ms": 284
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 283,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.2.2:33571",
+          "198.51.100.12:33571"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:40562)"
+        ],
+        "selected_path": "Ip(198.51.100.11:40562)",
+        "time_ms": 283
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 31,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 31,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "sym-preserve-strict",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 301,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 298,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 277,
+        "connected": true,
+        "direct": true,
+        "online_ms": 256,
+        "own_addrs": [
+          "10.0.1.2:50997",
+          "198.51.100.11:50997"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:1025)"
+        ],
+        "selected_path": "Ip(198.51.100.12:1025)",
+        "time_ms": 298
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 301,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 280,
+        "connected": true,
+        "direct": true,
+        "online_ms": 218,
+        "own_addrs": [
+          "10.0.2.2:60875",
+          "198.51.100.12:60875"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:50997)"
+        ],
+        "selected_path": "Ip(198.51.100.11:50997)",
+        "time_ms": 301
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 34,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 25,
+        "dropped_inbound": 3,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 304,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 304,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 282,
+        "connected": true,
+        "direct": true,
+        "online_ms": 262,
+        "own_addrs": [
+          "10.0.1.2:57576",
+          "198.51.100.11:57576"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:20001)"
+        ],
+        "selected_path": "Ip(198.51.100.12:20001)",
+        "time_ms": 304
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 287,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": true,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:41860",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:57576)"
+        ],
+        "selected_path": "Ip(198.51.100.11:57576)",
+        "time_ms": 287
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 23,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 23,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 511,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 511,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 488,
+        "connected": true,
+        "direct": true,
+        "online_ms": 469,
+        "own_addrs": [
+          "10.0.1.2:47041",
+          "198.51.100.11:47041"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:58998)"
+        ],
+        "selected_path": "Ip(198.51.100.12:58998)",
+        "time_ms": 511
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 507,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 485,
+        "connected": true,
+        "direct": true,
+        "online_ms": 466,
+        "own_addrs": [
+          "10.0.2.2:34483",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:47041)"
+        ],
+        "selected_path": "Ip(198.51.100.11:47041)",
+        "time_ms": 507
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 30,
+        "inbound": 24,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 26,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 510,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 510,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 488,
+        "connected": true,
+        "direct": true,
+        "online_ms": 472,
+        "own_addrs": [
+          "10.0.1.2:52620",
+          "198.51.100.11:52620"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:35837)"
+        ],
+        "selected_path": "Ip(198.51.100.12:35837)",
+        "time_ms": 510
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 507,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 487,
+        "connected": true,
+        "direct": true,
+        "online_ms": 471,
+        "own_addrs": [
+          "10.0.2.2:35837",
+          "198.51.100.12:35837"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:52620)"
+        ],
+        "selected_path": "Ip(198.51.100.11:52620)",
+        "time_ms": 507
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "full-cone",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 284,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": true,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.1.2:51299",
+          "198.51.100.11:51299"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:20669)"
+        ],
+        "selected_path": "Ip(198.51.100.12:20669)",
+        "time_ms": 284
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 280,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 259,
+        "connected": true,
+        "direct": true,
+        "online_ms": 207,
+        "own_addrs": [
+          "10.0.2.2:41598",
+          "198.51.100.12:46444"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:51299)"
+        ],
+        "selected_path": "Ip(198.51.100.11:51299)",
+        "time_ms": 280
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 30,
+        "inbound": 23,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "restricted",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 285,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 285,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": true,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.1.2:49467",
+          "198.51.100.11:49467"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:51614)"
+        ],
+        "selected_path": "Ip(198.51.100.12:51614)",
+        "time_ms": 285
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 282,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": true,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:51614",
+          "198.51.100.12:51614"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:49467)"
+        ],
+        "selected_path": "Ip(198.51.100.11:49467)",
+        "time_ms": 282
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 30,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 30,
+        "inbound": 26,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "port-restricted",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 284,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:53908",
+          "198.51.100.11:53908"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:48053)"
+        ],
+        "selected_path": "Ip(198.51.100.12:48053)",
+        "time_ms": 284
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 281,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 260,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.2.2:48053",
+          "198.51.100.12:48053"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:53908)"
+        ],
+        "selected_path": "Ip(198.51.100.11:53908)",
+        "time_ms": 281
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 31,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 30,
+        "inbound": 26,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "sym-preserve",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 286,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 286,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": true,
+        "online_ms": 256,
+        "own_addrs": [
+          "10.0.1.2:45891",
+          "198.51.100.11:45891"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:33328)"
+        ],
+        "selected_path": "Ip(198.51.100.12:33328)",
+        "time_ms": 286
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 283,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.2.2:33328",
+          "198.51.100.12:33328"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:45891)"
+        ],
+        "selected_path": "Ip(198.51.100.11:45891)",
+        "time_ms": 283
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 30,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 29,
+        "inbound": 26,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "sym-preserve-strict",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 289,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 289,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 267,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.1.2:51299",
+          "198.51.100.11:51299"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:1024)"
+        ],
+        "selected_path": "Ip(198.51.100.12:1024)",
+        "time_ms": 289
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 287,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": true,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.2.2:52086",
+          "198.51.100.12:52086"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:51299)"
+        ],
+        "selected_path": "Ip(198.51.100.11:51299)",
+        "time_ms": 287
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 31,
+        "inbound": 24,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 31,
+        "inbound": 25,
+        "dropped_inbound": 2,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 287,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 287,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": true,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:42120",
+          "198.51.100.11:42120"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:20002)"
+        ],
+        "selected_path": "Ip(198.51.100.12:20002)",
+        "time_ms": 287
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 286,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": true,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:41867",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:42120)"
+        ],
+        "selected_path": "Ip(198.51.100.11:42120)",
+        "time_ms": 286
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 21,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 22,
+        "dropped_inbound": 2,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 288,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 288,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": true,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:43009",
+          "198.51.100.11:43009"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:58998)"
+        ],
+        "selected_path": "Ip(198.51.100.12:58998)",
+        "time_ms": 288
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 286,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.2.2:33826",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:43009)"
+        ],
+        "selected_path": "Ip(198.51.100.11:43009)",
+        "time_ms": 286
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 30,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 288,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 288,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:35349",
+          "198.51.100.11:35349"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:35576)"
+        ],
+        "selected_path": "Ip(198.51.100.12:35576)",
+        "time_ms": 288
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 286,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": true,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.2.2:35576",
+          "198.51.100.12:35576"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:35349)"
+        ],
+        "selected_path": "Ip(198.51.100.11:35349)",
+        "time_ms": 286
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "restricted",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 287,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 287,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:34590",
+          "198.51.100.11:34590"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:44595)"
+        ],
+        "selected_path": "Ip(198.51.100.12:44595)",
+        "time_ms": 287
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": true,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.2.2:54627",
+          "198.51.100.12:16888"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:34590)"
+        ],
+        "selected_path": "Ip(198.51.100.11:34590)",
+        "time_ms": 284
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 29,
+        "inbound": 22,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "port-restricted",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 509,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 509,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 487,
+        "connected": true,
+        "direct": true,
+        "online_ms": 466,
+        "own_addrs": [
+          "10.0.1.2:43501",
+          "198.51.100.11:43501"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:59361)"
+        ],
+        "selected_path": "Ip(198.51.100.12:59361)",
+        "time_ms": 509
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 505,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 484,
+        "connected": true,
+        "direct": true,
+        "online_ms": 463,
+        "own_addrs": [
+          "10.0.2.2:59361",
+          "198.51.100.12:59361"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:43501)"
+        ],
+        "selected_path": "Ip(198.51.100.11:43501)",
+        "time_ms": 505
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 22,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 24,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 1
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-preserve",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 288,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 288,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": true,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:39562",
+          "198.51.100.11:39562"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:42621)"
+        ],
+        "selected_path": "Ip(198.51.100.12:42621)",
+        "time_ms": 288
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 283,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": true,
+        "online_ms": 208,
+        "own_addrs": [
+          "10.0.2.2:42621",
+          "198.51.100.12:42621"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:39562)"
+        ],
+        "selected_path": "Ip(198.51.100.11:39562)",
+        "time_ms": 283
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 28,
+        "inbound": 22,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 28,
+        "inbound": 25,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-preserve-strict",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 262,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 262,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.1.2:40639",
+          "198.51.100.11:40639"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 262
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 259,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 259,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.2.2:35755",
+          "198.51.100.12:35755"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 259
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 57,
+        "inbound": 14,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 263,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:56431",
+          "198.51.100.11:56431"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 261,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": false,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:52261",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 261
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 56,
+        "inbound": 14,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 266,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 266,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": false,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:41168",
+          "198.51.100.11:41168"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 266
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 247,
+        "own_addrs": [
+          "10.0.2.2:38590",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      {
+        "outbound": 56,
+        "inbound": 13,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 285,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 285,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": true,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.1.2:48919",
+          "198.51.100.11:48919"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:44826)"
+        ],
+        "selected_path": "Ip(198.51.100.12:44826)",
+        "time_ms": 285
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": true,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:44826",
+          "198.51.100.12:44826"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:48919)"
+        ],
+        "selected_path": "Ip(198.51.100.11:48919)",
+        "time_ms": 284
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 31,
+        "inbound": 24,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "port-restricted",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 265,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 255,
+        "own_addrs": [
+          "10.0.1.2:34080",
+          "198.51.100.11:34080"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:36260",
+          "198.51.100.12:34072"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 56,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 1
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "sym-preserve",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 568,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 568,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 545,
+        "connected": true,
+        "direct": true,
+        "online_ms": 542,
+        "own_addrs": [
+          "10.0.1.2:45437",
+          "198.51.100.11:45437"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:36901)"
+        ],
+        "selected_path": "Ip(198.51.100.12:36901)",
+        "time_ms": 568
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 565,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 543,
+        "connected": true,
+        "direct": true,
+        "online_ms": 540,
+        "own_addrs": [
+          "10.0.2.2:36901",
+          "198.51.100.12:36901"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:45437)"
+        ],
+        "selected_path": "Ip(198.51.100.11:45437)",
+        "time_ms": 565
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 30,
+        "inbound": 26,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 29,
+        "inbound": 27,
+        "dropped_inbound": 0,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "sym-preserve-strict",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 566,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 566,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 566,
+        "connected": true,
+        "direct": false,
+        "online_ms": 563,
+        "own_addrs": [
+          "10.0.1.2:40111",
+          "198.51.100.11:40111"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 566
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 564,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 564,
+        "connected": true,
+        "direct": false,
+        "online_ms": 561,
+        "own_addrs": [
+          "10.0.2.2:35066",
+          "198.51.100.12:35066"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 564
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 13,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 56,
+        "inbound": 13,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 265,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.1.2:41242",
+          "198.51.100.11:41242"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:53669",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 16,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 305,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 305,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 305,
+        "connected": true,
+        "direct": false,
+        "online_ms": 296,
+        "own_addrs": [
+          "10.0.1.2:40832",
+          "198.51.100.11:40832"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 305
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 304,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 304,
+        "connected": true,
+        "direct": false,
+        "online_ms": 295,
+        "own_addrs": [
+          "10.0.2.2:49149",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 304
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 56,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 15,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 286,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 286,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.1.2:39635",
+          "198.51.100.11:39635"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:55327)"
+        ],
+        "selected_path": "Ip(198.51.100.12:55327)",
+        "time_ms": 286
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 284,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": true,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:55327",
+          "198.51.100.12:55327"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:39635)"
+        ],
+        "selected_path": "Ip(198.51.100.11:39635)",
+        "time_ms": 284
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 27,
+        "inbound": 23,
+        "dropped_inbound": 1,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 267,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 267,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 267,
+        "connected": true,
+        "direct": false,
+        "online_ms": 254,
+        "own_addrs": [
+          "10.0.1.2:51475",
+          "198.51.100.11:51475"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 267
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.2.2:44739",
+          "198.51.100.12:52872"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve-strict",
+    "nat_b": "sym-preserve-strict",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 264,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 264,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:40483",
+          "198.51.100.11:40483"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 264
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 261,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.2.2:48139",
+          "198.51.100.12:48139"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 261
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 14,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 58,
+        "inbound": 16,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve-strict",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 266,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 266,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": false,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.1.2:46501",
+          "198.51.100.11:46501"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 266
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 246,
+        "own_addrs": [
+          "10.0.2.2:59509",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 13,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 57,
+        "inbound": 15,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve-strict",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 263,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:45808",
+          "198.51.100.11:45808"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 261,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 261,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.2.2:44316",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 261
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 56,
+        "inbound": 14,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve-strict",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 265,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.1.2:34082",
+          "198.51.100.11:34082"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 255,
+        "own_addrs": [
+          "10.0.2.2:45894",
+          "198.51.100.12:45894"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 56,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-preserve-strict",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 304,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 304,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 304,
+        "connected": true,
+        "direct": false,
+        "online_ms": 296,
+        "own_addrs": [
+          "10.0.1.2:35931",
+          "198.51.100.11:35931"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 304
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 302,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 302,
+        "connected": true,
+        "direct": false,
+        "online_ms": 294,
+        "own_addrs": [
+          "10.0.2.2:47043",
+          "198.51.100.12:36590"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 302
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 14,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-sequential",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 267,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 267,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 267,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:53944",
+          "198.51.100.11:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 267
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:46731",
+          "198.51.100.12:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 56,
+        "inbound": 14,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 267,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 267,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 267,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:37011",
+          "198.51.100.11:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 267
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:34571",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 16,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 56,
+        "inbound": 14,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 266,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 266,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": false,
+        "online_ms": 260,
+        "own_addrs": [
+          "10.0.1.2:33277",
+          "198.51.100.11:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 266
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 265,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": false,
+        "online_ms": 258,
+        "own_addrs": [
+          "10.0.2.2:37368",
+          "198.51.100.12:37368"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 265
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 56,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-sequential",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 263,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 263,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 263,
+        "connected": true,
+        "direct": false,
+        "online_ms": 255,
+        "own_addrs": [
+          "10.0.1.2:48288",
+          "198.51.100.11:20000"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 263
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 262,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 262,
+        "connected": true,
+        "direct": false,
+        "online_ms": 253,
+        "own_addrs": [
+          "10.0.2.2:39339",
+          "198.51.100.12:6762"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 262
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 55,
+        "inbound": 15,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-random",
+    "nat_b": "sym-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 266,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 266,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.1.2:38994",
+          "198.51.100.11:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 266
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 264,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": false,
+        "online_ms": 249,
+        "own_addrs": [
+          "10.0.2.2:35718",
+          "198.51.100.12:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 264
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 14,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      {
+        "outbound": 58,
+        "inbound": 16,
+        "dropped_inbound": 18,
+        "dropped_other": 0,
+        "mappings_created": 3
+      }
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-random",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 266,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 266,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": false,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.1.2:54762",
+          "198.51.100.11:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 266
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 264,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 264,
+        "connected": true,
+        "direct": false,
+        "online_ms": 248,
+        "own_addrs": [
+          "10.0.2.2:44853",
+          "198.51.100.12:44853"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 264
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 14,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "sym-random",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 304,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 304,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 304,
+        "connected": true,
+        "direct": false,
+        "online_ms": 286,
+        "own_addrs": [
+          "10.0.1.2:52092",
+          "198.51.100.11:22705"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 304
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 302,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 302,
+        "connected": true,
+        "direct": false,
+        "online_ms": 280,
+        "own_addrs": [
+          "10.0.2.2:50101",
+          "198.51.100.12:28164"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 302
+      }
+    },
+    "nat_stats": [
+      {
+        "outbound": 54,
+        "inbound": 14,
+        "dropped_inbound": 19,
+        "dropped_other": 0,
+        "mappings_created": 3
+      },
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "linux",
+    "nat_b": "linux",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "direct",
+    "time_ms": 288,
+    "a": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 288,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 266,
+        "connected": true,
+        "direct": true,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.1.2:52105",
+          "198.51.100.11:52105"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.12:36739)"
+        ],
+        "selected_path": "Ip(198.51.100.12:36739)",
+        "time_ms": 288
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": true,
+      "time_ms": 287,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 265,
+        "connected": true,
+        "direct": true,
+        "online_ms": 251,
+        "own_addrs": [
+          "10.0.2.2:36739",
+          "198.51.100.12:36739"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)",
+          "Ip(198.51.100.11:52105)"
+        ],
+        "selected_path": "Ip(198.51.100.11:52105)",
+        "time_ms": 287
+      }
+    },
+    "nat_stats": [
+      null,
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "linux",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 268,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 268,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 268,
+        "connected": true,
+        "direct": false,
+        "online_ms": 252,
+        "own_addrs": [
+          "10.0.1.2:50008",
+          "198.51.100.11:50008"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 268
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 267,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 267,
+        "connected": true,
+        "direct": false,
+        "online_ms": 250,
+        "own_addrs": [
+          "10.0.2.2:40117",
+          "198.51.100.12:36627"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 267
+      }
+    },
+    "nat_stats": [
+      null,
+      null
+    ],
+    "error": null
+  },
+  {
+    "nat_a": "linux-random",
+    "nat_b": "linux-random",
+    "app": "iroh-1.5",
+    "strategy": null,
+    "trial": 0,
+    "outcome": "relay",
+    "time_ms": 368,
+    "a": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 368,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 368,
+        "connected": true,
+        "direct": false,
+        "online_ms": 350,
+        "own_addrs": [
+          "10.0.1.2:40502",
+          "198.51.100.11:10627"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 368
+      }
+    },
+    "b": {
+      "connected": true,
+      "direct": false,
+      "time_ms": 367,
+      "exit_code": 0,
+      "timed_out": false,
+      "report": {
+        "connect_ms": 367,
+        "connected": true,
+        "direct": false,
+        "online_ms": 349,
+        "own_addrs": [
+          "10.0.2.2:46429",
+          "198.51.100.12:38625"
+        ],
+        "paths": [
+          "Relay(https://198.51.100.4/)"
+        ],
+        "selected_path": "Relay(https://198.51.100.4/)",
+        "time_ms": 367
+      }
+    },
+    "nat_stats": [
+      null,
+      null
+    ],
+    "error": null
+  }
+]
